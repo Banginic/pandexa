@@ -1,7 +1,7 @@
 import { createPageMetadata } from "@/metadata/createMetadata";
 
 const metadataDetails = {
-  title: "Ballota - Secure and Transparent Online Voting Platform",
+  title: "PANDEXA - Secure and Transparent Online Voting Platform",
   description:
     "Ballota is your online voting platform. Organize elections, view candidates, vote securely from any device and follow live results with full transparency.",
   path: "/",

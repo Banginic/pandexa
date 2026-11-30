@@ -22,6 +22,8 @@ export { default as Title } from "./share/Title";
 
 //Home
 export { default as Hero } from "@/features/home/components/Hero";
+export { default as PurposeSection } from "@/features/about/components/PurposeSection";
+export { default as MemberSection } from "@/features/members/components/MemberSection";
 
 export { default as News } from "@/features/news/components/News";
 

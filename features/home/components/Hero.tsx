@@ -2,98 +2,105 @@
 
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { HeroSection } from "./HeroBackground";
-import { HeroIllustration } from "./HeroIllustration";
+import Image from "next/image";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 
 export default function Hero() {
-  const reduce = useReducedMotion();
+  const reduceMotion = useReducedMotion();
 
   const container: Variants = {
     hidden: {},
     show: {
-      transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+      transition: {
+        staggerChildren: reduceMotion ? 0 : 0.15,
+        delayChildren: reduceMotion ? 0 : 0.2,
+      },
     },
   };
 
-  const item: Variants = {
-    hidden: {
-      opacity: 0,
-      y: reduce ? 0 : 28,
-      filter: reduce ? "blur(0px)" : "blur(8px)",
-    },
+  const fadeUp: Variants = {
+    hidden: { opacity: 0, y: reduceMotion ? 0 : 30 },
     show: {
       opacity: 1,
       y: 0,
-      filter: "blur(0px)",
-      transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+      transition: { duration: reduceMotion ? 0 : 0.7, ease: "easeOut" },
     },
   };
 
   return (
     <HeroSection>
-      <section className="mx-auto grid min-h-svh max-w-7xl  gap-10 px-4 py-12 2xl:mt-24 sm:px-8 lg:grid-cols-2 lg:gap-6">
+      <motion.section
+        initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.97 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: reduceMotion ? 0 : 0.8, ease: "easeOut" }}
+        className="relative isolate flex min-h-[85vh] items-center overflow-hidden border rounded-4xl bg-muted/20 backdrop-blur-2xl"
+      >
+        {/* Background image with slow zoom */}
+        <motion.div
+          className="absolute inset-0 -z-10"
+          initial={{ scale: 1 }}
+          animate={{ scale: reduceMotion ? 1 : 1.08 }}
+          transition={{ duration: 20, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
+        >
+          <Image
+            src={"/logo.pn"}
+            alt="PHS ANDEK campus in the Ngie hills"
+            width={1920}
+            height={1088}
+            fetchPriority="high"
+            className="absolute inset-0 -z-10 h-full w-full object-cover"
+          />
+        </motion.div>
+
+        <div className="absolute inset-0 -z-10 " />
+
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
-          className="mx-auto mt-12 max-w-3xl lg:mx-0  2xl:max-w-5xl"
+          className="mx-auto max-w-7xl px-4 py-24 text-primary-foreground"
         >
-          <h1 className="font-display text-center text-[2.5rem] font-semibold leading-[1.05] tracking-tight lg:text-left lg:text-[3.5rem] 2xl:text-[4rem]">
-            <motion.span variants={item} className="block">
-              Vote securely.
-            </motion.span>
-            <motion.strong
-              variants={item}
-              className="block bg-linear-to-r from-foreground via-accent to-foreground bg-clip-text font-semibold text-transparent"
-            >
-              Anywhere,
-            </motion.strong>
-            <motion.span variants={item} className="block">
-              Anytime.
-            </motion.span>
-          </h1>
+          <motion.p
+            variants={fadeUp}
+            className="text-sm font-semibold uppercase tracking-[0.25em] text-accent text-center"
+          >
+            Presbyterian High School Andek-Ngie
+          </motion.p>
+
+          <motion.h1
+            variants={fadeUp}
+            className="mt-4 max-w-3xl font-display text-foreground text-4xl text-center font-bold leading-tight md:text-6xl"
+          >
+            Welcome to the PHS ANDEK Alumni Community.
+          </motion.h1>
 
           <motion.p
-            variants={item}
-            className="subtitle mx-auto mt-5 max-w-xl text-center leading-relaxed text-muted-foreground lg:mx-0 lg:text-left"
+            variants={fadeUp}
+            className="mt-6 max-w-xl mx-auto text-muted-foreground text-[1.0rem] text-center "
           >
-            Ballota lets you organize and take part in online elections that are
-            transparent, secure and simple, with live results.
+            Whatever year you left the hills of Andek, you are still part of
+            this family. Reconnect with classmates, celebrate our heritage and
+            help build a better school for the students who come after us.
           </motion.p>
 
           <motion.div
-            variants={item}
-            className="mt-8 flex justify-center gap-4 lg:justify-start"
+            variants={fadeUp}
+            className="mt-8 flex justify-center flex-wrap gap-3"
           >
-            <motion.div
-              whileHover={reduce ? undefined : { scale: 1.05 }}
-              whileTap={reduce ? undefined : { scale: 0.97 }}
-            >
-              <Button asChild size="lg">
-                <Link href="/elections">Elections</Link>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+              <Button asChild size="lg" variant="default">
+                <Link href="/register">Join the Alumni Community</Link>
               </Button>
             </motion.div>
-            <motion.div
-              whileHover={reduce ? undefined : { scale: 1.05 }}
-              whileTap={reduce ? undefined : { scale: 0.97 }}
-            >
-              <Button asChild variant="outline" size="lg">
-                <Link href="/contact-us">Contact us</Link>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+              <Button asChild size="lg" variant="secondary">
+                <Link href="/alumni">Explore Our Alumni</Link>
               </Button>
             </motion.div>
           </motion.div>
         </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: reduce ? 1 : 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto w-full max-w-md lg:max-w-none"
-        >
-          <HeroIllustration className="h-auto w-full" />
-        </motion.div>
-      </section>
+      </motion.section>
     </HeroSection>
   );
 }
