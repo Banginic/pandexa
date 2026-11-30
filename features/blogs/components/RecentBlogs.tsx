@@ -21,8 +21,8 @@ function RecentBlogs() {
         viewport={{ amount: 0.2, once: true }}
       >
         <SectionHeading
-          title="Health & Wellness Insights"
-          subtitle="Discover helpful health tips, pharmacy guides, and expert insights to make informed decisions about your health and well-being."
+        eyebrow="Stay informed"
+          title="Latest News"
         />
       </motion.div>
 

@@ -1,8 +1,7 @@
-import { Hero, MemberCard, PurposeSection } from "@/components/index";
+import { Hero, PurposeSection, MemberGraduationYear,MemberSection, GallerySection, TestimonialSection, BlogSection, SupportSection, LastCTA  } from "@/components/index";
 import FAQSection from "@/features/faq/components/FAQSection";
 import WhatsAppButton from "@/features/footer/components/WhatsAppButton";
 import { HomeMetadata } from "@/features/home/metadata/homeMetadata";
-import MemberSection from "@/features/members/components/MemberSection";
 export const metadata = HomeMetadata;
 function MainPage() {
   return (
@@ -12,7 +11,13 @@ function MainPage() {
       </div>
       <PurposeSection />
       <MemberSection />
+      <MemberGraduationYear />
+      <GallerySection />
+      <TestimonialSection />
+      <BlogSection />
+      <SupportSection />
       <FAQSection />
+      <LastCTA />
       <WhatsAppButton />
     </div>
   );

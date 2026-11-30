@@ -1,0 +1,29 @@
+import { createProcedure } from "@/server/procedure";
+import { uploadPhoto } from "@/lib/cloudinary/uploadPhoto";
+import { GallerySchema } from "../schemas/gallerySchema";
+import { galleries } from "@/drizzle/schema";
+import { redisDel } from "@/lib/redis";
+
+//................................................................................................
+export const createGallery = createProcedure({
+  schema: GallerySchema,
+  protectAdmin: true,
+  handler: async ({ context, input }) => {
+    const { secure_url, public_id } = await uploadPhoto(
+      input.photo,
+      "galleries",
+    );
+
+    const data = await context.db
+      .insert(galleries)
+      .values({
+        photo: secure_url,
+        photoPublicId: public_id,
+      })
+      .returning();
+
+       await redisDel('gallery:8');
+
+    return { data, status: 201 };
+  },
+});
