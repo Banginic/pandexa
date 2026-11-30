@@ -1,0 +1,128 @@
+import { UserRoleEnum } from "@/features/auth/types";
+import { PhotoData } from "@/models/types";
+import {
+  pgTable,
+  varchar,
+  boolean,
+  timestamp,
+  uuid,
+  pgEnum,
+  jsonb,
+  integer,
+} from "drizzle-orm/pg-core";
+
+export const userRoleEnum = pgEnum("user_role", UserRoleEnum);
+
+import { relations } from "drizzle-orm";
+
+// MESSAGES==========================================================
+export const messages = pgTable("messages", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: varchar("name", { length: 25 }).notNull(),
+  email: varchar("email", { length: 30 }).notNull(),
+  phone: varchar("phone", { length: 15 }).notNull(),
+  subject: varchar("subject", { length: 50 }).notNull(),
+  body: varchar("body", { length: 500 }).notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+// USERS============================================================
+export const users = pgTable("users", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: varchar({ length: 255 }).notNull().unique(),
+  email: varchar({ length: 255 }).notNull().unique(),
+  role: userRoleEnum().notNull().default("user"),
+  isActive: boolean("is_active").notNull().default(true),
+  password: varchar({ length: 255 }).notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+// NEWS============================================================
+export const news = pgTable("news", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  subject: varchar({ length: 255 }).notNull(),
+  body: varchar({ length: 1000 }).notNull(),
+  isActive: boolean().notNull().default(true),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+// BLOGS===========================================================
+export const blogs = pgTable("blogs", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  author: varchar("author", { length: 255 }).notNull().default(""),
+  title: varchar("title", { length: 255 }).notNull().default(""), //tech, health, travel
+  body: varchar("body", { length: 1000 }).notNull().default(""),
+  slug: varchar("slug", { length: 100 }).notNull(),
+  photo: varchar("photo", { length: 255 }).notNull().default(""),
+  photoPublicId: varchar("photo_public_id", { length: 255 })
+    .notNull()
+    .default(""),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+// CONTACTS========================================================
+export const contacts = pgTable("contact_details", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  projectId: uuid("project_id")
+    .notNull()
+    .references(() => projectInfo.id, { onDelete: "cascade" }),
+  whatsApp: varchar("whats_app", { length: 255 }).notNull().default(""),
+  email: varchar("email", { length: 255 }).notNull().default(""),
+  phone: varchar("phone", { length: 255 }).notNull().default(""),
+  facebook: varchar("facebook", { length: 255 }).notNull().default(""),
+  instagram: varchar("instagram", { length: 255 }).notNull().default(""),
+  tiktok: varchar("tiktok", { length: 255 }).notNull().default(""),
+  youTube: varchar("you_tube", { length: 255 }).notNull().default(""),
+  twitter: varchar("twitter", { length: 255 }).notNull().default(""),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+// PROJECT INFO====================================================
+export const projectInfo = pgTable("project_info", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  projectName: varchar("project_name", { length: 255 }).notNull().default(""),
+  tagLine: varchar("tag_line", { length: 255 }).notNull().default(""),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+// ADDRESS & LOCATION==============================================
+export const locations = pgTable("location", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  projectId: uuid("project_id")
+    .notNull()
+    .references(() => projectInfo.id, { onDelete: "cascade" }),
+  country: varchar({ length: 255 }).notNull().default(""),
+  state: varchar({ length: 255 }).notNull().default(""),
+  city: varchar({ length: 255 }).notNull().default(""),
+  address: varchar({ length: 255 }).notNull().default(""),
+  currency: varchar({ length: 255 }).notNull().default("USD"),
+  language: varchar({ length: 255 })
+    .notNull()
+    .default("English (United States)"),
+  mapPin: jsonb("map_pin").notNull().default({ lat: "", lgn: "" }),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+// VERIFICATIONS===================================================
+export const verifications = pgTable("verifications", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  userId: uuid("user_id").references(() => users.id, {
+    onDelete: "cascade",
+  }),
+  otp: integer().notNull(),
+  otpConfirmation: integer(),
+  photos: jsonb("photos").$type<PhotoData[]>().notNull(),
+  email: varchar({ length: 255 }).notNull().unique(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+// ================================ MANDATORY INFORMATIONS=====================================================================================
+
+// ELECTIONS=======================================================

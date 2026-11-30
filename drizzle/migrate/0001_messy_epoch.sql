@@ -1,0 +1,1 @@
+ALTER TABLE "news" ALTER COLUMN "body" SET DATA TYPE varchar(1000);

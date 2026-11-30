@@ -1,0 +1,28 @@
+{
+  "messages": "Messages",
+  "sender": "Expéditeur",
+  "email": "E-mail",
+  "phone": "Téléphone",
+  "subject": "Objet",
+  "messageBody": "Corps du message",
+  "reply": "Répondre",
+  "delete": "Supprimer",
+  "sendMessage": "Envoyer un e-mail à",
+  "sendMessageState": "Envoyez des e-mails à l’aide du formulaire ci-dessous.",
+  "reciever": "Destinataire",
+  "messagePlaceholder": "Saisissez le contenu du message",
+  "clear": "Effacer",
+  "send": "Envoyer",
+  "messageDetails": "Détails du message",
+  "contactInfo": "Coordonnées",
+  "contactInfoState": "Vous trouverez ci-dessous les différents moyens de nous contacter",
+  "name": "Nom",
+  "subjectPlaceholder": "Sélectionnez l’objet",
+  "messageBodyPlaceholder": "Saisissez votre message",
+  "sending": "Envoi en cours...",
+  "contactTitle": "Envoyer un message",
+  "contactTitleState": "Envoyez-nous un message à l’aide du formulaire ci-dessous.",
+  "recentMessages": "Messages récents"
+
+
+}
