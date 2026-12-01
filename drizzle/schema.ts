@@ -34,8 +34,8 @@ export const users = pgTable("users", {
   role: userRoleEnum().notNull().default("user"),
   isActive: boolean("is_active").notNull().default(true),
   password: varchar({ length: 255 }).notNull(),
-  createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
 // NEWS============================================================
@@ -123,6 +123,47 @@ export const verifications = pgTable("verifications", {
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
-// ================================ MANDATORY INFORMATIONS=====================================================================================
+// BATCHES=========================================================
+export const batches = pgTable("batches", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: varchar({ length: 255 }).notNull().unique(),
+  slug: varchar({ length: 255 }).notNull().unique(),
+  description: varchar({ length: 1000 }).notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
 
-// ELECTIONS=======================================================
+
+// POST===========================================================
+export const posts = pgTable("posts", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: varchar({ length: 255 }).notNull().unique(),
+   slug: varchar({ length: 255 }).notNull().unique(),
+  description: varchar({ length: 1000 }).notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+// MEMBERS=========================================================
+export const members = pgTable("members", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: varchar({ length: 255 }).notNull().unique(),
+  nickname: varchar({ length: 255 }),
+  address: varchar({ length: 255 }),
+  proffession: varchar({ length: 255 }),
+  batchId: uuid('batch_id').references(() => batches.id, { onDelete: 'set null'}),
+  postId: uuid('batch_id').references(() => posts.id, { onDelete: 'set null'}),
+  gender: varchar({ length: 255 }).notNull(),
+  profilePhototUrl: varchar({ length: 255 }),
+  coverPhototUrl: varchar({ length: 255 }),
+  profilePhototPublicId: varchar({ length: 255 }),
+  coverPhototPublicId: varchar({ length: 255 }),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+// GALLERY==========================================================
+export const galleries = pgTable("galleries", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  photo: varchar({ length: 255 }).notNull(),
+  photoPublicId: varchar({ length: 255 }).notNull(),
+  userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade'}),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});

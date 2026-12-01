@@ -8,7 +8,7 @@ export const METADATA_DETAILS = {
     logo: `${websiteURL}/logo.png`,
     image: `${websiteURL}/og-image.png`,
     projectDescription:
-      "PANDEXA is a secure online voting platform. Create elections, cast your vote and follow live results with transparency, from any device.",
+      "PANDEXA (PHS ANDEK Alumni Network & Development Exchange Association) is a platform connecting former students of Presbyterian High School Andek-Ngie in Ngie Subdivision, Cameroon. Reconnect with classmates, explore alumni batches, share school memories, celebrate achievements, and unite to promote and support the development of our school.",
   },
 
   entityType: "Organization" as "Person" | "Organization",

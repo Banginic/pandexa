@@ -7,8 +7,14 @@ import { redisDel } from "@/lib/redis";
 //................................................................................................
 export const createGallery = createProcedure({
   schema: GallerySchema,
-  protectAdmin: true,
+  protect: true,
   handler: async ({ context, input }) => {
+
+    const userId = context.session?.user.id
+
+    if(!userId){
+  throw new Error("Please Login to add photo")
+    }
     const { secure_url, public_id } = await uploadPhoto(
       input.photo,
       "galleries",
@@ -18,6 +24,7 @@ export const createGallery = createProcedure({
       .insert(galleries)
       .values({
         photo: secure_url,
+        userId,
         photoPublicId: public_id,
       })
       .returning();
