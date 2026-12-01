@@ -13,16 +13,16 @@ export default function ProviderLayout({
   return (
     <>
       <ToastContainer />
-      {/* <ThemeProvider
+      <ThemeProvider
         attribute="class"
         defaultTheme="system"
         enableSystem
         disableTransitionOnChange
-      > */}
+      >
         <QueryProvider>
           <AuthjsSessionProvider>{children}</AuthjsSessionProvider>
         </QueryProvider>
-      {/* </ThemeProvider> */}
+      </ThemeProvider>
     </>
   );
 }

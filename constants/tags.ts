@@ -1,4 +1,5 @@
 export const TAGS = {
     batch: 'Batch',
-    post: 'Post'
+    post: 'Post',
+    member: 'Member',
 }

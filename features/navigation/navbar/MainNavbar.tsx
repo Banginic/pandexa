@@ -6,6 +6,7 @@ import Hamburger from "../components/Hamburger";
 import Sidebar from "../sidebar/Sidebar";
 import { mainNavlinks, mainSidelinks } from "../contant";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/providers/ThemeToggle";
 
 function MainNavbar() {
   return (
@@ -23,7 +24,7 @@ function MainNavbar() {
           className={` px-2 py-1.5 lg:px-2 bg-card border rounded-full flex items-center gap-4 lg:gap-6`}
         >
           {" "}
-          {/* <ThemeToggle /> */}
+          <ThemeToggle />
           <Button size="sm" className=" lg:hidden h-8 " asChild>
             <Link href={"/auth/sign-in"}>Login</Link>
           </Button>
@@ -36,7 +37,7 @@ function MainNavbar() {
             <Link href={"/auth/sign-in"}>Login</Link>
           </Button>
           <Button className="hidden lg:flex" size={"sm"} asChild>
-            <Link href={"/auth/sign-up"}>Register</Link>
+            <Link href={"/auth/register"}>Register</Link>
           </Button>
           <Hamburger />
         </div>

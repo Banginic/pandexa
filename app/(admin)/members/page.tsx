@@ -1,7 +1,7 @@
-import AccountDashboard from "@/features/account/components/AccountDashboard";
+import MemberPage from "@/features/members/components/member/MemberPage";
 
 function page() {
-  return <AccountDashboard />;
+  return <MemberPage />;
 }
 
 export default page;

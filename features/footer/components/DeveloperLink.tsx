@@ -18,7 +18,7 @@ function DeveloperLink() {
           height={32}
           alt="website developer Cameroon"
         />
-        <span className="text-primary underline">Banginic</span>
+        <span className="text-primary underline">Boris Ayam</span>
       </div>
     </a>
   );

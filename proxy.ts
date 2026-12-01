@@ -60,7 +60,7 @@ export default auth(async function proxy(req: AuthRequest) {
     "/b5e8c5e0-9f42-7d6f-8401-5e7h2b6d8b00",
   );
   const isElectionCommitteeRoute = nextUrl.pathname.startsWith(
-    "/election-committees",
+    "/members",
   );
 
   const isMembersRoute = nextUrl.pathname.startsWith("/members");
@@ -73,7 +73,7 @@ export default auth(async function proxy(req: AuthRequest) {
   // 5. Protect Election Committee Route
   if (
     isElectionCommitteeRoute &&
-    session?.user?.role !== "election-committee" &&
+    session?.user?.role !== "member" &&
     !session
   ) {
     return NextResponse.redirect(new URL("/auth/sign-in", nextUrl));
@@ -92,8 +92,8 @@ export const config = {
     "/b5e8c5e0-9f42-7d6f-8401-5e7h2b6d8b00/",
     "/b5e8c5e0-9f42-7d6f-8401-5e7h2b6d8b00/:path*",
 
-    "/election-committees/",
-    "/election-committees/:path*",
+    "/members/",
+    "/members/:path*",
 
     "/members/",
     "/members/:path*",

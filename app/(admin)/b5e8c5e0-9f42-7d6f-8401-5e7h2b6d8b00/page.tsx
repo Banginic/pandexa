@@ -1,11 +1,7 @@
 "use client";
 import { projectDetails } from "@/constants/project-details";
 import RecentMessages from "@/features/contact/components/admin/RecentMessages";
-import AdminElectionCount from "@/features/dashboard/components/admin/AdminElectionCount";
-import AdminMemberCount from "@/features/dashboard/components/admin/AdminMemeberCount";
 import BlogCount from "@/features/dashboard/components/admin/BlogCount";
-import ElectionCount from "@/features/dashboard/components/ElectionCount";
-import MemeberCount from "@/features/dashboard/components/MemberCount";
 import MessageCount from "@/features/dashboard/components/admin/MessageCount";
 
 function ElectionCommitteeHomePage() {
@@ -24,8 +20,8 @@ function ElectionCommitteeHomePage() {
         </h1>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 rounded-2xl p-6  border bg-card/20 gap-4 mt-12 justify-center  ">
-        <AdminMemberCount />
-        <AdminElectionCount />
+        {/* <AdminMemberCount />
+        <AdminElectionCount /> */}
 
         <MessageCount />
         <BlogCount />

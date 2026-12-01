@@ -5,7 +5,7 @@ import { BatchTypes } from "../types";
 export function createBatch(body: BatchSchemaType) {
   return serverPost<BatchTypes>({
     body,
-    endpoint: "batches",
+    endpoint: "/batches",
     method: "POST",
     title: "batches",
   });

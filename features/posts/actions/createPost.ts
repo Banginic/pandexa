@@ -5,7 +5,7 @@ import { PostSchemaType } from "../schemas/postSchema";
 export function createPost(body: PostSchemaType) {
   return serverPost<PostTypes>({
     body,
-    endpoint: "posts",
+    endpoint: "/posts",
     method: "POST",
     title: "posts",
   });

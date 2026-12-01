@@ -1,11 +1,11 @@
 
 export const projectDetails = { 
     id: '',
-    projectName: 'Ballota',
+    projectName: 'PANDEXA',
     address: 'Bonaberi',
     city: 'Douala',
     country: 'Cameroon',
-    email: 'contact@bollota.com',
+    email: 'contact@pandexa.com',
     facebook: 'https://facebook.com',
     instagram: 'https://instagram.com',
     phone: '+237 672 64 09 14',

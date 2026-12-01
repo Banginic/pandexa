@@ -69,10 +69,10 @@ function PostForm({
           <div className="flex justify-between gap-4 mb-4">
             <div className="flex flex-col gap-1.5 w-full">
               <Label className="ml-1.5 text-muted-foreground">Name</Label>
-              <Textarea
+              <Input
                 {...register("name", { required: true })}
                 placeholder="Senior Prefect"
-              ></Textarea>
+              ></Input>
               {errors.name && (
                 <p className="text-red-500 m-1">{errors.name.message}</p>
               )}

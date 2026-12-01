@@ -1,15 +1,29 @@
 
-export type MemberType = {
+
+import { APIResponse, PaginationType } from "@/models/types";
+
+export interface MemberType {
   id: string;
-  firstName: string;
-  lastName: string;
+  name: string;
   nickname: string;
-  gender: "Male" | "Female";
-  year: string; // "2015/2016"
-  posts: string[];
-  bio: string;
-  occupation?: string;
-  achievements?: string[];
-  message?: string;
-  featured?: boolean;
-};
+  email: string;
+  phone: string;
+  address: string;
+  proffession: string;
+
+  gender: string;
+  batchName: string;
+  batchId: string;
+  postName: string;
+  coverPhototUrl:string;
+  profilePhotoUrl: string;
+  postId: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+
+export interface MemberTypes extends APIResponse{
+ data: MemberType[] | [];
+ pagination?: PaginationType
+}

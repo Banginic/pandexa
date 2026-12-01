@@ -18,7 +18,7 @@ export const getPosts = createProcedure({
 
     const offset = (page - 1) * limit;
 
-    const cacheKey = TAGS.batch;
+    const cacheKey = TAGS.post;
 
     const cached = await redisGet<{
       data: typeof data;

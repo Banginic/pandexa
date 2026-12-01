@@ -90,7 +90,7 @@ export default function Hero() {
           >
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
               <Button asChild size="lg" variant="default">
-                <Link href="/register">Join the Alumni Community</Link>
+                <Link href="/auth/register">Join the Alumni Community</Link>
               </Button>
             </motion.div>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>

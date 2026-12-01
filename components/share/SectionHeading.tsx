@@ -52,7 +52,7 @@ function SectionHeading({
       {eyebrow && (
         <motion.span
           variants={item}
-          className="mb-4 inline-flex items-center gap-2 rounded-full border bg-muted/40 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent-foreground backdrop-blur"
+          className="mb-4 inline-flex items-center gap-2 rounded-full border bg-accent/40 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-accent-foreground backdrop-blur"
         >
           {eyebrow}
         </motion.span>

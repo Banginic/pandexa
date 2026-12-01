@@ -7,8 +7,6 @@ type ProcedureOptions<T> = {
   handler: (options: { context: ContextType; input: T }) => Promise<any>;
   protectClient?: boolean;
   protectAdmin?: boolean;
-  protectAdmins?: boolean;
-  protectSuperAdmin?: boolean;
   protect?: boolean;
 };
 
@@ -68,8 +66,6 @@ export function createProcedure<T>({
   handler,
   protectClient = false,
   protectAdmin = false,
-  protectAdmins = false,
-  protectSuperAdmin = false,
   protect = false,
 }: ProcedureOptions<T>) {
   return async (
@@ -93,33 +89,16 @@ export function createProcedure<T>({
         );
       }
 
-      if (protectAdmin && context.session?.user.role !== "election_committee") {
-        return Response.json(
-          { success: false, message: "Election Committe Only!" },
-          { status: 401 },
-        );
-      }
-      if (
-        protectAdmins &&
-        context.session?.user.role !== "election_committee" &&
-        context.session?.user.role !== "admin"
-      ) {
-        return Response.json(
-          { success: false, message: "Admins Only!" },
-          { status: 403 },
-        );
-      }
-
-      if (protectClient && context.session?.user.role !== "user") {
-        return Response.json(
-          { success: false, message: "Member Only!" },
-          { status: 401 },
-        );
-      }
-
-      if (protectSuperAdmin && context.session?.user.role !== "admin") {
+      if (protectAdmin && context.session?.user.role !== "admin") {
         return Response.json(
           { success: false, message: "Admin Only!" },
+          { status: 401 },
+        );
+      }
+
+      if (protectClient && context.session?.user.role !== "member") {
+        return Response.json(
+          { success: false, message: "Member Only!" },
           { status: 401 },
         );
       }

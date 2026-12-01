@@ -1,8 +1,8 @@
 import { APIResponse, PaginationType } from "@/models/types";
 
 
-export type UserRoleType = 'admin' | 'election_committee'|  'user'
-export const UserRoleEnum = ['admin' , 'election_committee',  'user'] as const
+export type UserRoleType = 'admin' | 'member'|  'user'
+export const UserRoleEnum = ['admin' , 'member',  'user'] as const
 
 export interface AdminSearchParamsType {
   page?: number;

@@ -1,14 +1,17 @@
 'use client'
 import {
-  LogOut,
-  Settings,
-  Vote,
   LayoutDashboard,
+  Users,
+  GraduationCap,
+  FileText,
+  ShieldCheck,
+  Images,
+  Headset,
   MessagesSquare,
   Newspaper,
   NotebookPen,
-  Lock,
-  MapPin,
+  Settings,
+  LogOut,
 } from "lucide-react";
 import Link from "next/link";
 import React from "react";
@@ -25,12 +28,14 @@ function AdminSidebar({
   const adminUrl = process.env.NEXT_PUBLIC_ADMIN_URL!
 const pathname = usePathname()
 
- const SIDELINKS = [
+const SIDELINKS = [
   { name: "Dashboard", Icon: LayoutDashboard, href: adminUrl },
-  { name: "Batches", Icon: Vote, href: `${adminUrl}/batches` },
-  { name: "Posts", Icon: Lock, href: `${adminUrl}/posts` },
-  { name: "Students", Icon: MapPin, href: `${adminUrl}/students` },
-  { name: "Gallery", Icon: MapPin, href: `${adminUrl}/gallery` },
+  { name: "Members", Icon: Users, href: `${adminUrl}/members` },
+  { name: "Batches", Icon: GraduationCap, href: `${adminUrl}/batches` },
+  { name: "Posts", Icon: FileText, href: `${adminUrl}/posts` },
+  { name: "Users", Icon: ShieldCheck, href: `${adminUrl}/admin-users` },
+  { name: "Gallery", Icon: Images, href: `${adminUrl}/gallery` },
+  { name: "Support", Icon: Headset, href: `${adminUrl}/support` },
   { name: "Messages", Icon: MessagesSquare, href: `${adminUrl}/messages` },
   { name: "News", Icon: Newspaper, href: `${adminUrl}/news` },
   { name: "Blogs", Icon: NotebookPen, href: `${adminUrl}/blogs` },

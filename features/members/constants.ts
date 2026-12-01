@@ -1,4 +1,18 @@
-import { MemberType } from "./types";
+export type MemberType = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  nickname: string;
+  gender: "Male" | "Female";
+  year: string; // "2015/2016"
+  posts: string[];
+  bio: string;
+  occupation?: string;
+  achievements?: string[];
+  message?: string;
+  featured?: boolean;
+};
+
 
 export const members: MemberType[] = [
   { id: "ngwa-emmanuel", firstName: "Emmanuel", lastName: "Ngwa", nickname: "Prof", gender: "Male", year: "2005/2006", posts: ["Head Boy"], bio: "Led the student body through the school's 2006 jubilee celebrations.", occupation: "Lecturer, University of Bamenda", achievements: ["PhD in Agronomy"], message: "PHS ANDEK taught me discipline and service.", featured: true },
@@ -14,3 +28,4 @@ export const members: MemberType[] = [
   { id: "neba-kelvin", firstName: "Kelvin", lastName: "Neba", nickname: "Kev", gender: "Male", year: "2015/2016", posts: [], bio: "Athletics team sprinter.", occupation: "Entrepreneur" },
   { id: "akum-faith", firstName: "Faith", lastName: "Akum", nickname: "Fifi", gender: "Female", year: "2018/2019", posts: ["Deputy Head Girl"], bio: "Library prefect and avid reader.", occupation: "University Student" },
 ];
+

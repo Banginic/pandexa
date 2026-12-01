@@ -1,5 +1,6 @@
 "use client";
 
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -11,31 +12,34 @@ import {
 } from "@/components/ui/select";
 
 function GenderFilterState({
-  setGender,
-  gender,
+  setState,
+  currentState,
 }: {
-  gender: string;
-  setGender: (value: string) => void;
+  currentState: string;
+  setState: (value: string) => void;
 }) {
   function handleValueChange(value: string) {
-    setGender(value);
+    setState(value);
   }
 
   return (
-    <Select required value={gender} onValueChange={handleValueChange}>
-      <SelectTrigger className="w-full ">
-        <SelectValue placeholder="Select gender" />
-      </SelectTrigger>
+    <div className="flex flex-col gap-1.5 w-full">
+      <Label className="ml-1.5 text-muted-foreground">Gender</Label>
+      <Select required value={currentState} onValueChange={handleValueChange}>
+        <SelectTrigger className="w-full ">
+          <SelectValue placeholder="Select gender" />
+        </SelectTrigger>
 
-      <SelectContent>
-        <SelectGroup>
-          <SelectLabel>Genders</SelectLabel>
+        <SelectContent>
+          <SelectGroup>
+            <SelectLabel>Genders</SelectLabel>
 
-          <SelectItem value={"female"}>Female</SelectItem>
-          <SelectItem value={"male"}>Male</SelectItem>
-        </SelectGroup>
-      </SelectContent>
-    </Select>
+            <SelectItem value={"female"}>Female</SelectItem>
+            <SelectItem value={"male"}>Male</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </div>
   );
 }
 

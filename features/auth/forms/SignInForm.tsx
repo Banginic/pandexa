@@ -62,12 +62,12 @@ const SignInForm = () => {
           router.replace(adminUrl);
           break;
 
-        case "election_committee":
-          router.replace("/election-committees");
+        case "member":
+          router.replace("/members");
           break;
 
         case "user":
-          router.replace("/members");
+          router.replace("/");
           break;
 
         default:
@@ -174,7 +174,7 @@ const SignInForm = () => {
               </Label>
             </div>
             <Link
-              href="/auth/sign-up"
+              href="/auth/register"
               className="text-sm text-primary hover:text-primary-glow transition-colors"
             >
               Register
