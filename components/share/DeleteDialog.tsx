@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import { CircleOff, Trash } from "lucide-react";
 import { Button } from "../ui/button";
 import { Card } from "../ui/card";
@@ -7,7 +7,7 @@ import { useMutate } from "@/hooks/useMutate";
 import clientFetch from "@/lib/clientFetch";
 import LoadingBTN from "./LoadingBTN";
 import { useRouter } from "next/navigation";
-
+import { signOut } from "next-auth/react";
 
 interface DeleteResponse {
   message: string;
@@ -20,14 +20,17 @@ function DeleteDialog() {
   const deleteDetails = useUIStore((state) => state.deleteDetails);
   const closeDeleteDialogue = useUIStore((state) => state.closeDeleteDialogue);
 
-
   const { mutate, isPending } = useMutate<DeleteResponse, void>({
     mutationFn: () => clientFetch<DeleteResponse>(deleteDetails!),
     queriesToInvalidate: [[deleteDetails?.title ?? ""]],
     handleSubmitSuccess: () => {
       closeDeleteDialogue();
+
       if (deleteDetails?.redirect) {
         router.push(deleteDetails.redirect);
+      }
+      if (deleteDetails?.logOut) {
+        signOut({ callbackUrl: "/" });
       }
     },
   });
@@ -35,8 +38,7 @@ function DeleteDialog() {
   return (
     <Card className="p-6 py-8 lg:p-12 w-[98%] max-w-lg">
       <h2 className="text-lg lg:text-2xl font-semibold ">
-      Delete {" "}
-        {deleteDetails?.title.toLocaleLowerCase()}
+        Delete {deleteDetails?.title.toLocaleLowerCase()}
       </h2>
 
       <p className="text-muted-foreground mt-2">
@@ -51,7 +53,7 @@ function DeleteDialog() {
           size="sm"
         >
           <CircleOff className=" h-4 w-4" />
-         Cancel
+          Cancel
         </Button>
 
         <Button
@@ -65,7 +67,9 @@ function DeleteDialog() {
           ) : (
             <>
               <Trash className=" h-4 w-4" />
-              {isPending ? "Deleting..." : `
+              {isPending
+                ? "Deleting..."
+                : `
              Delete
            
               `}

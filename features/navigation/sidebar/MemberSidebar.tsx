@@ -1,18 +1,9 @@
 "use client";
-import {
-  Vote,
-  LogOut,
-  PanelsTopLeft,
-  ContactRound,
-  UserRound,
-  Files,
-  User,
-} from "lucide-react";
+import { LogOut, PanelsTopLeft, Images, Trophy } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 import AdminLogOutButton from "@/auth/AdminLogOutButton";
 import { usePathname } from "next/navigation";
-import { useUIStore } from "@/stores/useUIStore";
 
 function MemberSidebar({
   showSidebar,
@@ -23,7 +14,6 @@ function MemberSidebar({
 }) {
   const memberUrl = "/members";
   const pathname = usePathname();
-  const electionId = useUIStore((state) => state.electionId);
 
   const SIDELINKS = [
     {
@@ -31,28 +21,9 @@ function MemberSidebar({
       Icon: PanelsTopLeft,
       href: memberUrl,
     },
-   
 
-    // Only display these links when an election is available
-    ...(electionId
-      ? [
-          {
-            name: "Account",
-            Icon: UserRound,
-            href: `${memberUrl}/accounts`,
-          },
-          {
-            name: "Profile",
-            Icon: Vote,
-            href: `${memberUrl}/profile}`,
-          },
-          {
-            name: "Gallery",
-            Icon: User,
-            href: `${memberUrl}/gallery`,
-          },
-        ]
-      : []),
+    { name: "Gallery", Icon: Images, href: `${memberUrl}/gallery` },
+    { name: "Testimonials", Icon: Trophy, href: `${memberUrl}/testimonials` },
   ];
 
   function closeSidebar() {

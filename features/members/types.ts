@@ -9,12 +9,13 @@ export interface MemberType {
   email: string;
   phone: string;
   address: string;
-  proffession: string;
+  profession: string;
 
   gender: string;
   batchName: string;
   batchId: string;
   postName: string;
+  bio: string;
   coverPhototUrl:string;
   profilePhotoUrl: string;
   postId: string;

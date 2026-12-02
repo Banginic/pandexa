@@ -158,6 +158,7 @@ export const members = pgTable("members", {
   coverPhototUrl: varchar({ length: 255 }),
   profilePhototPublicId: varchar({ length: 255 }),
   coverPhototPublicId: varchar({ length: 255 }),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 

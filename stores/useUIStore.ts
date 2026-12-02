@@ -6,6 +6,7 @@ interface DeleteType {
   title: string;
   method: string;
   redirect?: string;
+  logOut?: boolean
 }
 type UIState = {
   cartOpen: boolean;
