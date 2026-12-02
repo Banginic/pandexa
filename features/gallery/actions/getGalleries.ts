@@ -1,7 +1,10 @@
 import { clientFetch } from "@/components/index";
 import { GalleryTypes } from "../types";
 
-export async function getGalleries(searchParams: { limit?: string }) {
+export async function getGalleries(searchParams: {
+  limit?: string;
+  
+}) {
   const params = new URLSearchParams();
 
   Object.entries(searchParams).forEach(([key, value]) => {

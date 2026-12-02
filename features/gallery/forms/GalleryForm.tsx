@@ -61,9 +61,9 @@ function GalleryForm({
         <X />
       </Button>
       <CardHeader>
-        <CardTitle>Add Photo</CardTitle>
+        <CardTitle>Add up to 2 school event photos</CardTitle>
         <CardDescription className="text-muted-foreground">
-          Add a new photo using the form below.
+          This photo will be shown with your name to the public.
         </CardDescription>
       </CardHeader>
       <>

@@ -11,7 +11,7 @@ export const getGalleries = createProcedure({
   }),
 
   handler: async ({ context, input }) => {
-    const cacheKey = ["gallery", input.limit ?? 8 ].join(":");
+    const cacheKey = 'gallery';
 
     const cached = await redisGet<{
       data: typeof data;

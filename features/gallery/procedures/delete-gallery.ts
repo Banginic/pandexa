@@ -11,7 +11,7 @@ export const deleteGallery = createProcedure({
   schema: z.object({
     id: z.string({ message: "ID is required." }),
   }),
-  protectAdmin: true,
+  protect: true,
 
   handler: async ({ context, input }) => {
     // Find existing data
@@ -30,7 +30,7 @@ export const deleteGallery = createProcedure({
 
     await db.delete(galleries).where(eq(galleries.id, input.id));
 
-    await redisDel('gallery:8');
+    await redisDel('gallery');
 
     return { data: [], status: 203 };
   },
