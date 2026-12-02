@@ -1,8 +1,8 @@
 import { createProcedure } from "@/server/procedure";
 import { z } from "zod";
-import { galleries } from "@/drizzle/schema";
+import { galleries,  users } from "@/drizzle/schema";
 import { redisGet, redisSet } from "@/lib/redis";
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 
 //................................................................................................
 export const getGalleries = createProcedure({
@@ -21,8 +21,12 @@ export const getGalleries = createProcedure({
     }
 
     const data = await context.db
-      .select()
+      .select({
+        photo: galleries.photo,
+        name: users.name
+      })
       .from(galleries)
+      .leftJoin(users, eq(users.id, galleries.userId))
       .orderBy(sql`RANDOM()`)
       .limit(limit);
 

@@ -1,5 +1,5 @@
 import { createProcedure } from "@/server/procedure";
-import { testimonials, users } from "@/drizzle/schema";
+import { members, testimonials, users } from "@/drizzle/schema";
 import { z } from "zod";
 import { eq } from "drizzle-orm";
 
@@ -20,13 +20,14 @@ export const getMemberTestimonial = createProcedure({
         id: testimonials.id,
         name: users.name,
         body: testimonials.body,
-        projectName: testimonials.projectName,
+        profession: members.profession,
         rating: testimonials.rating,
-        photo: testimonials.photo,
-        createdAt: testimonials.createdAt
+        photo: members.profilePhototUrl,
+        createdAt: testimonials.createdAt,
       })
       .from(testimonials)
       .leftJoin(users, eq(testimonials.userId, users.id))
+      .leftJoin(members, eq(members.userId, users.id))
       .where(eq(testimonials.userId, userId))
       .limit(1);
 

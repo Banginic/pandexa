@@ -25,7 +25,7 @@ function Stars({ rating }: { rating: number }) {
           className={cn(
             "size-4",
             i < rating
-              ? "fill-[color:var(--gold-deep)] text-[color:var(--gold-deep)]"
+              ? "fill-yellow-500 text-yellow-400"
               : "text-muted-foreground/40",
           )}
         />
@@ -44,7 +44,7 @@ function TestimonialCard({ t }: { t: TestimonialType }) {
 
       <Stars rating={t.rating} />
 
-      <blockquote className="mt-5 flex-1 font-serif text-lg italic leading-relaxed text-[color:var(--charcoal)]">
+      <blockquote className="mt-5 flex-1 text-left font-display text-lg italic leading-relaxed text-muted-foreground">
         {t.body}
       </blockquote>
 
@@ -59,10 +59,8 @@ function TestimonialCard({ t }: { t: TestimonialType }) {
           />
         </div>
         <div className="min-w-0">
-          <div className="truncate font-semibold text-[color:var(--gold-deep)]">
-            {t.name}
-          </div>
-          <div className="truncate text-sm text-muted-foreground">
+          <div className="truncate font-semibold text-primary">{t.name}</div>
+          <div className="truncate text-xs text-muted-foreground">
             {t.profession}
           </div>
         </div>

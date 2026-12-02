@@ -176,12 +176,7 @@ export const testimonials = pgTable("testimonials", {
   id: uuid("id").defaultRandom().primaryKey(),
   body: varchar("body", { length: 500 }).notNull(),
   userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade'}),
-  projectName: varchar("project_name", { length: 50 }).notNull(),
   rating: integer("rating").notNull().default(5),
-  photoPublicId: varchar("photoPublicId", { length: 255 })
-    .notNull()
-    .default(""),
   isVerified: boolean("is_verified").notNull().default(true),
-  photo: varchar("photo", { length: 250 }).notNull().default(""),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });

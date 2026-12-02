@@ -3,7 +3,6 @@ import { createProcedure } from "@/server/procedure";
 import { z } from "zod";
 import { db } from "@/drizzle";
 import { testimonials } from "@/drizzle/schema";
-import { deletePhoto } from "@/lib/cloudinary/deletePhoto";
 import { redisDel } from "@/lib/redis";
 
 //................................................................................................
@@ -26,7 +25,6 @@ export const deleteTestimonial = createProcedure({
       return "NotFound";
     }
 
-    await deletePhoto(data[0].photoPublicId);
 
     await db.delete(testimonials).where(eq(testimonials.id, input.id));
 

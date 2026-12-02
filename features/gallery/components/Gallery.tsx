@@ -115,6 +115,9 @@ function Gallery({ photos }: PropsType) {
                       </motion.div>
                     )}
                   </button>
+                  <p className="mt-3 text-center text-sm font-medium text-primary">
+                    {photo.name}
+                  </p>
                 </motion.div>
               </motion.li>
             ))}

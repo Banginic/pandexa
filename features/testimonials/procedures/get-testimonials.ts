@@ -1,5 +1,5 @@
 import { createProcedure } from "@/server/procedure";
-import { testimonials, users } from "@/drizzle/schema";
+import { members, testimonials, users } from "@/drizzle/schema";
 import { z } from "zod";
 import { redisGet, redisSet } from "@/lib/redis";
 import { eq, sql } from "drizzle-orm";
@@ -27,13 +27,14 @@ export const getTestimonials = createProcedure({
         id: testimonials.id,
         name: users.name,
         body: testimonials.body,
-        projectName: testimonials.projectName,
+        profession: members.profession,
         rating: testimonials.rating,
-        photo: testimonials.photo,
+        photo: members.profilePhototUrl,
         createdAt: testimonials.createdAt
       })
       .from(testimonials)
       .leftJoin(users, eq(testimonials.userId, users.id))
+      .leftJoin(members, eq(members.userId, users.id))
       .orderBy(sql`RANDOM()`)
       .limit(limit);
 

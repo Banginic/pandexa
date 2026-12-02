@@ -1,7 +1,6 @@
 import { eq } from "drizzle-orm";
 import { createProcedure } from "@/server/procedure";
 import { testimonials } from "@/drizzle/schema";
-import { uploadPhoto } from "@/lib/cloudinary/uploadPhoto";
 import { TestimonialSchema } from "../schemas/testimonialSchema";
 import { redisDel } from "@/lib/redis";
 
@@ -28,22 +27,15 @@ export const createTestimonial = createProcedure({
       return "Exist";
     }
 
-    // Upload photo
-    const { secure_url, public_id } = await uploadPhoto(
-      input.photo,
-      "testimonials",
-    );
+ 
 
     // Create testimonial
     const [data] = await context.db
       .insert(testimonials)
       .values({
         userId,
-        projectName: input.projectName,
         body: input.body,
         rating: input.rating,
-        photo: secure_url,
-        photoPublicId: public_id,
       })
       .returning();
 

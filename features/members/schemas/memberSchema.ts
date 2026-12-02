@@ -4,6 +4,7 @@ export const MemberSearchParamsSchema = z.object({
   page: z.number(),
   limit: z.number(),
   postId: z.string().optional(),
+  query: z.string().optional(),
   batchId: z.string().optional(),
   gender: z.string().optional(),
 });

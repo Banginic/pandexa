@@ -3,6 +3,7 @@ import { APIResponse } from "@/models/types";
 export interface GalleryType {
   id: string;
   photo: string;
+  name: string;
  
 }
 

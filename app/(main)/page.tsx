@@ -11,7 +11,7 @@ function MainPage() {
       </div>
       <PurposeSection />
       <MemberSection />
-      <MemberGraduationYear />
+      {/* <MemberGraduationYear /> */}
       <GallerySection />
       <TestimonialSection />
       <BlogSection />
