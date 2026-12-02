@@ -174,7 +174,6 @@ export const galleries = pgTable("galleries", {
 
 export const testimonials = pgTable("testimonials", {
   id: uuid("id").defaultRandom().primaryKey(),
-  name: varchar("name", { length: 25 }).notNull(),
   body: varchar("body", { length: 500 }).notNull(),
   userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade'}),
   projectName: varchar("project_name", { length: 50 }).notNull(),

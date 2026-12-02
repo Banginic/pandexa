@@ -9,10 +9,7 @@ const ACCEPTED_IMAGE_TYPES = [
 ];
 
 export const TestimonialSchema = z.object({
-  name: z
-    .string()
-    .min(1, { message: "Name is required" })
-    .max(25, { message: "Name should not be more than 25 letters" }),
+
   body: z
     .string()
     .min(1, { message: "body is required" })

@@ -56,7 +56,7 @@ function TestimonialForm({
   const onSubmit = async (data: TestimonialSchemaType) => {
     const formData = new FormData();
 
-    formData.append("name", data.name);
+ 
     formData.append("projectName", data.projectName);
     formData.append("rating", data.rating.toString());
     formData.append("body", data.body);
@@ -122,19 +122,7 @@ function TestimonialForm({
               )}
             </div>
           </div>
-          <div className="flex flex-col lg:flex-row mb-4 justify-between gap-4">
-            <div className="flex flex-col gap-1.5  w-full">
-              <Label className="ml-1.5 text-muted-foreground">Full Name</Label>
-              <Input
-                placeholder="Mary Jones"
-                {...register("name", { required: true })}
-                maxLength={30}
-              />
-              {errors.name && (
-                <p className="text-red-500 m-1">{errors.name.message}</p>
-              )}
-            </div>
-          </div>
+          
           <div className="flex justify-between gap-4">
             <div className="flex flex-col gap-1.5 mb-4 w-full">
               <Label className="ml-1.5 text-muted-foreground">

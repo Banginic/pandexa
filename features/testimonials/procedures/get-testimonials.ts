@@ -1,8 +1,8 @@
 import { createProcedure } from "@/server/procedure";
-import { testimonials } from "@/drizzle/schema";
+import { testimonials, users } from "@/drizzle/schema";
 import { z } from "zod";
 import { redisGet, redisSet } from "@/lib/redis";
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 
 //................................................................................................
 export const getTestimonials = createProcedure({
@@ -23,8 +23,17 @@ export const getTestimonials = createProcedure({
 
     // Get random testimonials
     const data = await context.db
-      .select()
+      .select({
+        id: testimonials.id,
+        name: users.name,
+        body: testimonials.body,
+        projectName: testimonials.projectName,
+        rating: testimonials.rating,
+        photo: testimonials.photo,
+        createdAt: testimonials.createdAt
+      })
       .from(testimonials)
+      .leftJoin(users, eq(testimonials.userId, users.id))
       .orderBy(sql`RANDOM()`)
       .limit(limit);
 

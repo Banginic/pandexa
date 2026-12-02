@@ -39,7 +39,6 @@ export const createTestimonial = createProcedure({
       .insert(testimonials)
       .values({
         userId,
-        name: input.name,
         projectName: input.projectName,
         body: input.body,
         rating: input.rating,
