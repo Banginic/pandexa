@@ -25,7 +25,7 @@ export default function MemberCard({ member }: MemberCardProps) {
 
       <div className="px-4 pb-4">
         {/* Profile photo overlapping the cover */}
-        <Link title="See profile" href={`/alumini/${member.id}`}>
+        <Link title="See profile" href={`/alumini/${member.slug}`}>
           <div className="relative -mt-10 size-20 overflow-hidden rounded-full border-4 border-card bg-muted">
             <Image
               src={member.profilePhotoUrl ?? place_holder_image}

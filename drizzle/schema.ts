@@ -9,6 +9,7 @@ import {
   pgEnum,
   jsonb,
   integer,
+  date,
 } from "drizzle-orm/pg-core";
 
 export const userRoleEnum = pgEnum("user_role", UserRoleEnum);
@@ -132,12 +133,11 @@ export const batches = pgTable("batches", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
-
 // POST===========================================================
 export const posts = pgTable("posts", {
   id: uuid("id").defaultRandom().primaryKey(),
   name: varchar({ length: 255 }).notNull().unique(),
-   slug: varchar({ length: 255 }).notNull().unique(),
+  slug: varchar({ length: 255 }).notNull().unique(),
   description: varchar({ length: 1000 }).notNull(),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
@@ -146,13 +146,16 @@ export const posts = pgTable("posts", {
 export const members = pgTable("members", {
   id: uuid("id").defaultRandom().primaryKey(),
   name: varchar({ length: 255 }).notNull().unique(),
+  slug: varchar({ length: 255 }).notNull().unique(),
   nickname: varchar({ length: 255 }),
   address: varchar({ length: 255 }),
   phone: varchar({ length: 255 }),
   profession: varchar({ length: 255 }),
-  batchId: uuid('batch_id').references(() => batches.id, { onDelete: 'set null'}),
-  userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade'}),
-  postId: uuid('post_id').references(() => posts.id, { onDelete: 'set null'}),
+  batchId: uuid("batch_id").references(() => batches.id, {
+    onDelete: "set null",
+  }),
+  userId: uuid("user_id").references(() => users.id, { onDelete: "cascade" }),
+  postId: uuid("post_id").references(() => posts.id, { onDelete: "set null" }),
   gender: varchar({ length: 255 }).notNull(),
   profilePhototUrl: varchar({ length: 255 }),
   coverPhototUrl: varchar({ length: 255 }),
@@ -167,15 +170,40 @@ export const galleries = pgTable("galleries", {
   id: uuid("id").defaultRandom().primaryKey(),
   photo: varchar({ length: 255 }).notNull(),
   photoPublicId: varchar({ length: 255 }).notNull(),
-  userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade'}),
+  userId: uuid("user_id").references(() => users.id, { onDelete: "cascade" }),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
+// PROJECTS==========================================================
+export const projects = pgTable("projects", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  title: varchar({ length: 255 }).notNull(),
+  description: varchar({ length: 255 }).notNull(),
+  date: date({
+    mode: "date",
+  }).notNull(),
+  isActive: boolean().notNull().default(true),
+  photoUrl: varchar({ length: 255 }).notNull(),
+  photoPublicId: varchar({ length: 255 }).notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+// PLEGES==========================================================
+export const pledges = pgTable("pledges", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  amount: integer().notNull(),
+  projectId: uuid("project_id").references(() => projects.id, { onDelete: "set null" }),
+  userId: uuid("user_id").references(() => users.id, { onDelete: "cascade" }),
+  date: date({
+    mode: "date",
+  }).notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
 
 export const testimonials = pgTable("testimonials", {
   id: uuid("id").defaultRandom().primaryKey(),
   body: varchar("body", { length: 500 }).notNull(),
-  userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade'}),
+  userId: uuid("user_id").references(() => users.id, { onDelete: "cascade" }),
   rating: integer("rating").notNull().default(5),
   isVerified: boolean("is_verified").notNull().default(true),
   createdAt: timestamp("created_at").notNull().defaultNow(),

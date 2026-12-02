@@ -1,0 +1,45 @@
+"use client";
+
+import { DataRenderer } from "@/components/index";
+import { TAGS } from "@/constants/tags";
+import MemberPageSkeleton from "./MemberPageSkeleton";
+import MemberCard from "./MemberCard";
+import { MemberTypes } from "../types";
+import SearchFilter from "@/features/account/filters/SearchFilter";
+import BatchFilter from "@/features/batches/filters/BatchFilter";
+import PostFilter from "@/features/posts/filters/PostFilter";
+
+function ClientMemberPage({ members }: { members: MemberTypes }) {
+  return (
+    <div >
+      <section className=" flex flex-col gap-3.5 max-w-2xl mx-auto">
+        <SearchFilter  />
+        <div className="flex gap-4 justify-between">
+          <BatchFilter />
+          <PostFilter />
+        </div>
+
+      </section>
+      <div className="mt-12">
+        <DataRenderer
+          title={TAGS.member}
+          isError={!members}
+          data={members.data}
+          loader={<MemberPageSkeleton />}
+        >
+          {(members) => (
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {members.map((member) => (
+                <li key={member.id}>
+                  <MemberCard member={member} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </DataRenderer>
+      </div>
+    </div>
+  );
+}
+
+export default ClientMemberPage;

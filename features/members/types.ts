@@ -4,6 +4,7 @@ import { APIResponse, PaginationType } from "@/models/types";
 
 export interface MemberType {
   id: string;
+  slug: string;
   name: string;
   nickname: string;
   email: string;

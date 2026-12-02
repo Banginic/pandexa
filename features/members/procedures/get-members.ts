@@ -38,6 +38,7 @@ export const getMembers = createProcedure({
     const data = await context.db
       .select({
         id: members.id,
+        slug: members.slug,
         name: users.name,
         nickname: members.nickname,
         profilePhotoUrl: members.profilePhototUrl,

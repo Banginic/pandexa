@@ -5,7 +5,7 @@ import { blogs } from "@/drizzle/schema";
 
 export const getTotalblogs = createProcedure({
   schema: z.object({}),
-  protectSuperAdmin: true,
+  protectAdmin: true,
   handler: async ({ context }) => {
     const total = await context.db
       .select({

@@ -43,7 +43,7 @@ function SearchFilter() {
         value={searchState}
         onChange={(e) => setSearchState(e.target.value)}
         className=""
-        placeholder='Search names of members....'
+        placeholder='Search names or nicknames....'
         maxLength={12}
       />
 
