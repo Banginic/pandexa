@@ -1,8 +1,16 @@
 "use client";
 import { projectDetails } from "@/constants/project-details";
 import RecentMessages from "@/features/contact/components/admin/RecentMessages";
-import BlogCount from "@/features/dashboard/components/admin/BlogCount";
-import MessageCount from "@/features/dashboard/components/admin/MessageCount";
+import AdminCount from "@/features/dashboard/components/AdminCount";
+import BatchCount from "@/features/dashboard/components/BatchCount";
+import BlogCount from "@/features/dashboard/components/BlogCount";
+import GalleryCount from "@/features/dashboard/components/GalleryCount";
+import MemeberCount from "@/features/dashboard/components/MemberCount";
+import MessageCount from "@/features/dashboard/components/MessageCount";
+import PledgeCount from "@/features/dashboard/components/PledgeCount";
+import PostCount from "@/features/dashboard/components/PostCount";
+import ProjectCount from "@/features/dashboard/components/ProjectCount";
+import TestimonialCount from "@/features/dashboard/components/TestimonialCount";
 
 function ElectionCommitteeHomePage() {
   return (
@@ -20,9 +28,14 @@ function ElectionCommitteeHomePage() {
         </h1>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 rounded-2xl p-6  border bg-card/20 gap-4 mt-12 justify-center  ">
-        {/* <AdminMemberCount />
-        <AdminElectionCount /> */}
-
+        <BatchCount />
+        <AdminCount />
+        <GalleryCount />
+        <MemeberCount />
+        <PledgeCount />
+        <PostCount />
+        <ProjectCount />
+        <TestimonialCount />
         <MessageCount />
         <BlogCount />
       </div>
