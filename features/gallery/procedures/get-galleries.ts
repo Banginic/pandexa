@@ -2,7 +2,7 @@ import { createProcedure } from "@/server/procedure";
 import { z } from "zod";
 import { galleries } from "@/drizzle/schema";
 import { redisGet, redisSet } from "@/lib/redis";
-import { eq } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 
 //................................................................................................
 export const getGalleries = createProcedure({
@@ -11,11 +11,10 @@ export const getGalleries = createProcedure({
   }),
 
   handler: async ({ context, input }) => {
-    const cacheKey = 'gallery';
+    const limit = input.limit ?? 12;
+    const cacheKey = `gallery:${limit}`;
 
-    const cached = await redisGet<{
-      data: typeof data;
-    }>(cacheKey);
+    const cached = await redisGet(cacheKey);
 
     if (cached) {
       return cached;
@@ -24,13 +23,13 @@ export const getGalleries = createProcedure({
     const data = await context.db
       .select()
       .from(galleries)
-      .orderBy()
-      .limit(input.limit ?? 12);
+      .orderBy(sql`RANDOM()`)
+      .limit(limit);
 
-    await redisSet(cacheKey, data, 86400);
+    const result = { data };
 
-    return {
-      data,
-    };
+    await redisSet(cacheKey, result, 86400);
+
+    return result;
   },
 });

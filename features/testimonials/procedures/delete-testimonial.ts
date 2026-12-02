@@ -11,7 +11,7 @@ export const deleteTestimonial = createProcedure({
   schema: z.object({
     id: z.string({ message: "ID is required." }),
   }),
-  protectAdmin: true,
+  protect: true,
 
   handler: async ({ context, input }) => {
     // Find existing data

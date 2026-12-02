@@ -1,20 +1,9 @@
-import MemberPage from "@/features/members/components/member/MemberPage";
-import { auth } from "@/lib/auth";
-import { redirect } from "next/navigation";
+import MemberTestimonialPage from "@/features/testimonials/components/member/MemberTestimonialPage";
 
-async function page() {
-  const session = await auth();
-
-  // Redirect if not authenticated
-  if (!session?.user) {
-    redirect("/auth/sign-in");
-  }
-
-  const userId = session.user.id;
-
+function page() {
   return (
     <div>
-      <MemberPage userId={userId} />
+      <MemberTestimonialPage />
     </div>
   );
 }

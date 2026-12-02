@@ -18,7 +18,7 @@ function AdminTestimonialCard({
         <div className="size-24 lg:size-32 rounded-full relative overflow-hidden">
           <Image
             src={testimonial.photo}
-            alt={testimonial.profession}
+            alt={'testimonial photo'}
             fill
             className="h-full w-full object-cover"
           />

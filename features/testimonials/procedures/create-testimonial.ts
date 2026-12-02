@@ -1,4 +1,4 @@
-import { eq, and } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { createProcedure } from "@/server/procedure";
 import { testimonials } from "@/drizzle/schema";
 import { uploadPhoto } from "@/lib/cloudinary/uploadPhoto";
@@ -8,34 +8,47 @@ import { redisDel } from "@/lib/redis";
 //................................................................................................
 export const createTestimonial = createProcedure({
   schema: TestimonialSchema,
-  protectAdmin: true,
+  protectClient: true,
+
   handler: async ({ context, input }) => {
-    // Check existing data
-    const existData = await context.db
+    const userId = context.session?.user.id;
+
+    if (!userId) {
+      throw new Error("Please login to create a testimonial.");
+    }
+
+    // Check existing testimonial
+    const [existData] = await context.db
       .select()
       .from(testimonials)
-      .where(and(eq(testimonials.name, input.name)))
+      .where(eq(testimonials.userId, userId))
       .limit(1);
 
-    if (existData.length === 1) {
+    if (existData) {
       return "Exist";
     }
 
-    const {secure_url, public_id} = await uploadPhoto(input.photo, "testimonials");
+    // Upload photo
+    const { secure_url, public_id } = await uploadPhoto(
+      input.photo,
+      "testimonials",
+    );
 
-    const data = await context.db
+    // Create testimonial
+    const [data] = await context.db
       .insert(testimonials)
       .values({
+        userId,
         name: input.name,
         projectName: input.projectName,
         body: input.body,
         rating: input.rating,
         photo: secure_url,
-        photoPublicId: public_id
+        photoPublicId: public_id,
       })
       .returning();
 
-      await redisDel('testimonials')
+    await redisDel("testimonials");
 
     return { data, status: 201 };
   },
