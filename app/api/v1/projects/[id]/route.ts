@@ -1,4 +1,5 @@
 import { deleteProject } from "@/features/projects/procedures/delete-project";
+import { updateProject } from "@/features/projects/procedures/update-project";
 import { createContext } from "@/server/context";
 
 //  ------------------------------------------------------
@@ -9,4 +10,13 @@ export async function DELETE(
   const paramsId = await params;
   const ctx = await createContext(req);
   return deleteProject(req, ctx, paramsId);
+}
+//  ------------------------------------------------------
+export async function PATCH(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const paramsId = await params;
+  const ctx = await createContext(req);
+  return updateProject(req, ctx, paramsId);
 }

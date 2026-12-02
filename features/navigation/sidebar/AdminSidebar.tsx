@@ -6,12 +6,13 @@ import {
   FileText,
   ShieldCheck,
   Images,
-  Headset,
   MessagesSquare,
   Newspaper,
   NotebookPen,
   Settings,
   LogOut,
+  FolderArchive,
+  Coins,
 } from "lucide-react";
 import Link from "next/link";
 import React from "react";
@@ -31,12 +32,13 @@ const pathname = usePathname()
 const SIDELINKS = [
   { name: "Dashboard", Icon: LayoutDashboard, href: adminUrl },
   { name: "Members", Icon: Users, href: `${adminUrl}/members` },
+  { name: "Messages", Icon: MessagesSquare, href: `${adminUrl}/messages` },
   { name: "Batches", Icon: GraduationCap, href: `${adminUrl}/batches` },
   { name: "Posts", Icon: FileText, href: `${adminUrl}/posts` },
   { name: "Users", Icon: ShieldCheck, href: `${adminUrl}/admin-users` },
   { name: "Gallery", Icon: Images, href: `${adminUrl}/gallery` },
-  { name: "Support", Icon: Headset, href: `${adminUrl}/support` },
-  { name: "Messages", Icon: MessagesSquare, href: `${adminUrl}/messages` },
+  { name: "Projects", Icon: FolderArchive, href: `${adminUrl}/projects` },
+  { name: "Pledges", Icon: Coins, href: `${adminUrl}/pledges` },
   { name: "News", Icon: Newspaper, href: `${adminUrl}/news` },
   { name: "Blogs", Icon: NotebookPen, href: `${adminUrl}/blogs` },
 ] as const;

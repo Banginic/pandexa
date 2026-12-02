@@ -6,6 +6,7 @@ export interface ProjectType {
   description: string;
   date: Date;
   photoUrl: string;
+  isActive: boolean;
   createdAt: Date;
   updateAt: Date;
 }

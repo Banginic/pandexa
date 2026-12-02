@@ -40,6 +40,8 @@ export const getProjects = createProcedure({
       .select({
         id: projects.id,
         title: projects.title,
+        description: projects.description,
+        isActive: projects.isActive,
         photoUrl: projects.photoUrl,
         date: projects.date,
         createdAt: projects.createdAt,
