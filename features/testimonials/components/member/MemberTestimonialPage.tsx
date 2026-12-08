@@ -18,7 +18,7 @@ function MemberTestimonialPage() {
 
 
   return (
-    <div className="w-[98%] max-w-3xl mx-auto py-16">
+    <div className="w-[98%] max-w-3xl mx-auto py-16 px-4">
       <Title message="Testimonials" />
       <section className="mt-8 flex items-end justify-end gap-4">
         <Button onClick={() => setForm(true)}>

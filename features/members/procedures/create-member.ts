@@ -39,11 +39,11 @@ export const createMember = createProcedure({
         .values({
           name: input.name,
           slug: slugify(input.name),
-          nickname: input.postId ?? null,
+          nickname: input.nickname?.trim() || null,
           address: input.address,
           profession: input.profession,
           batchId: input.batchId,
-          postId: input.postId ?? null,
+          postId: input.postId?.trim() || null,
           gender: input.gender,
           userId: newUser.id,
           phone: input.phone,

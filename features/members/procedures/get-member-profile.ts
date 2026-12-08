@@ -9,7 +9,14 @@ export const getMemberProfile = createProcedure({
     id: z.string({ message: "ID is required" }).optional(),
   }),
 
+  
+
   handler: async ({ context, input }) => {
+
+    const  userId = context.session?.user?.id;
+    if(!userId){
+     throw new Error("User not authenticated");
+    }
     //
     const data = await context.db
       .select({
@@ -32,6 +39,7 @@ export const getMemberProfile = createProcedure({
       .leftJoin(users, eq(users.id, members.userId))
       .leftJoin(batches, eq(batches.id, members.batchId))
       .leftJoin(posts, eq(posts.id, members.postId))
+      .where(eq(members.userId, userId))
       .limit(1);
 
     return { data };

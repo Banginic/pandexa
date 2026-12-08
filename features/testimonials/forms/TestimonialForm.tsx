@@ -55,7 +55,7 @@ function TestimonialForm({
   };
 
   return (
-    <Card className="p-0 lg:p-6 w-[98%] max-w-xl mx-auto relative ">
+    <Card className="p-4 lg:p-6 w-[98%] max-w-xl mx-auto relative ">
       <Button
         onClick={() => closeForm(false)}
         variant={"ghost"}
