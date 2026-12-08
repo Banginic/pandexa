@@ -24,7 +24,6 @@ export { default as Title } from "./share/Title";
 export { default as Hero } from "@/features/home/components/Hero";
 export { default as PurposeSection } from "@/features/about/components/PurposeSection";
 export { default as MemberSection } from "@/features/members/components/MemberSection";
-export { default as MemberGraduationYear } from "@/features/members/components/MemberGraduationYear";
 export { default as GallerySection } from '@/features/gallery/components/GallerySection'
 export { default as TestimonialSection } from '@/features/testimonials/components/TestimonialSection'
 export { default as BlogSection } from '@/features/blogs/components/RecentBlogs'

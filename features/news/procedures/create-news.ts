@@ -5,7 +5,7 @@ import { NewsSchema } from "../schemas/newsSchema";
 
 export const createNews = createProcedure({
   schema: NewsSchema,
-  protectSuperAdmin: true,
+  protectAdmin: true,
   handler: async ({ context, input }) => {
 
     return await context.db.transaction(async (tx) => {

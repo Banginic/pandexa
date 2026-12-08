@@ -1,4 +1,4 @@
-import { Hero, PurposeSection, MemberGraduationYear,MemberSection, GallerySection, TestimonialSection, BlogSection, SupportSection, LastCTA  } from "@/components/index";
+import { Hero, PurposeSection, MemberSection, GallerySection, TestimonialSection, BlogSection, SupportSection, LastCTA  } from "@/components/index";
 import FAQSection from "@/features/faq/components/FAQSection";
 import WhatsAppButton from "@/features/footer/components/WhatsAppButton";
 import { HomeMetadata } from "@/features/home/metadata/homeMetadata";
@@ -11,7 +11,7 @@ function MainPage() {
       </div>
       <PurposeSection />
       <MemberSection />
-      {/* <MemberGraduationYear /> */}
+   
       <GallerySection />
       <TestimonialSection />
       <BlogSection />

@@ -16,7 +16,11 @@ type SitemapEntry = {
 
 const STATIC_PAGES: SitemapEntry[] = [
   { path: "", priority: 1.0 },
-  { path: "blogs", priority: 0.8 },
+  { path: "alumini", priority: 0.8 },
+  { path: "batches", priority: 0.7 },
+  { path: "events", priority: 0.6 },
+  { path: "contact-us", priority: 0.5 },
+  { path: "gallery", priority: 0.4 },
   { path: "faq", priority: 0.4 },
   { path: "news", priority: 0.3 },
   { path: "support", priority: 0.2 },
@@ -44,8 +48,6 @@ function buildXml(pages: SitemapEntry[]) {
 </urlset>`;
 }
 
-
-
 async function getBlogPages(): Promise<SitemapEntry[]> {
   try {
     const rows = await db
@@ -65,18 +67,12 @@ async function getBlogPages(): Promise<SitemapEntry[]> {
 
 export async function GET() {
   // Separate queries so one failing doesn't drop the other's pages
-  const [ blogPages] = await Promise.all([
-   
-    getBlogPages(),
-  ]);
+  const [blogPages] = await Promise.all([getBlogPages()]);
 
-  return new NextResponse(
-    buildXml([...STATIC_PAGES, ...blogPages]),
-    {
-      headers: {
-        "Content-Type": "application/xml",
-        "Cache-Control": "public, max-age=86400, stale-while-revalidate=86400",
-      },
+  return new NextResponse(buildXml([...STATIC_PAGES, ...blogPages]), {
+    headers: {
+      "Content-Type": "application/xml",
+      "Cache-Control": "public, max-age=86400, stale-while-revalidate=86400",
     },
-  );
+  });
 }

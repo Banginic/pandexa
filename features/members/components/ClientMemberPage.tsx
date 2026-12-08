@@ -5,9 +5,9 @@ import { TAGS } from "@/constants/tags";
 import MemberPageSkeleton from "./MemberPageSkeleton";
 import MemberCard from "./MemberCard";
 import { MemberTypes } from "../types";
-import SearchFilter from "@/features/account/filters/SearchFilter";
 import BatchFilter from "@/features/batches/filters/BatchFilter";
 import PostFilter from "@/features/posts/filters/PostFilter";
+import SearchFilter from "@/components/filters/SearchFilter";
 
 function ClientMemberPage({ members }: { members: MemberTypes }) {
   return (

@@ -9,7 +9,7 @@ import { slugify } from "@/lib/slugify";
 //................................................................................................
 export const createBlog = createProcedure({
   schema: BlogSchema,
-  protectSuperAdmin: true,
+  protectAdmin: true,
   handler: async ({ context, input }) => {
     // Check existing data
     const existData = await context.db

@@ -27,10 +27,11 @@ import { TAGS } from "@/constants/tags";
 import { MemberSchema, MemberSchemaType } from "../schemas/memberSchema";
 import { createMember } from "../actions/createMember";
 import { MemberTypes } from "../types";
-import GenderFilterState from "@/features/account/filters/GenderFilterState";
+
 import BatchFilterState from "@/features/batches/filters/BatchFilterState";
 import PostFilterState from "@/features/posts/filters/PostFilterState";
 import { useRouter } from "next/navigation";
+import GenderFilterState from "@/components/filters/GenderFilterState";
 
 function RegistrationForm() {
   const [postId, setPostId] = useState("");
@@ -79,8 +80,8 @@ function RegistrationForm() {
   const isFirstFormComplete =
     name?.trim().length >= 3 &&
     gender?.trim().length >= 3 &&
-    batchId?.trim().length >= 9 &&
-    postId?.trim().length >= 6;
+    batchId?.trim().length >= 9 
+    
 
   const DISABLE_FIRST_BUTTON = !isFirstFormComplete;
 

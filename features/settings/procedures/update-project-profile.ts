@@ -7,7 +7,7 @@ import { ProfileSchema } from "../schemas/profileSchema";
 //................................................................................................
 export const updateProjectProfile = createProcedure({
   schema: ProfileSchema,
-  protectSuperAdmin: true,
+  protectAdmin: true,
   handler: async ({ context, input }) => {
     // Check existing data
     const existData = await context.db

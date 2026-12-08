@@ -4,7 +4,8 @@ const baseUrl = process.env.BASE_URL!;
 export async function GET() {
   const content = `
 User-agent: *
-Disallow: /g5b8c5v0-9f42-7d6e-8401-5f7h2b6e8c23/
+Disallow: /b5e8c5e0-9f42-7d6f-8401-5e7h2b6d8b00/
+Disallow: /members/
 Disallow: /footer/
 Disallow: /checkout/
 Disallow: /api/

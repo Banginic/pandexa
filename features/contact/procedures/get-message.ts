@@ -8,7 +8,7 @@ export const getMessage = createProcedure({
   schema: z.object({
     id: z.string({ message: "ID is required." }),
   }),
-  protectSuperAdmin: true,
+  protectAdmin: true,
   handler: async ({ context, input }) => {
     const data = await context.db
       .select()

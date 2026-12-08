@@ -6,7 +6,7 @@ import { ContactSchema } from "../schemas/contactSchema";
 //................................................................................................
 export const updateContactInfo = createProcedure({
   schema: ContactSchema,
-  protectSuperAdmin: true,
+  protectAdmin: true,
   handler: async ({ context, input }) => {
     // Check existing data
     const existData = await context.db

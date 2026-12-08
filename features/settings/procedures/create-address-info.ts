@@ -6,7 +6,7 @@ import { AddressSchema } from "../schemas/addressSchema";
 //................................................................................................
 export const createAddressInfo = createProcedure({
   schema: AddressSchema,
-  protectSuperAdmin: true,
+  protectAdmin: true,
   handler: async ({ context, input }) => {
     // Check existing data
     const existData = await context.db
