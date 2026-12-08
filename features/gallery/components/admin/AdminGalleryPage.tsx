@@ -1,5 +1,5 @@
 "use client";
-import { DataRenderer, Title } from "@/components/index";
+import { AppPagination, DataRenderer, Title } from "@/components/index";
 import { useQuery } from "@tanstack/react-query";
 import AdminGalleryGrid from "./AdminGalleryGrid";
 import { getGalleries } from "../../actions/getGalleries";
@@ -28,6 +28,14 @@ function AdminGalleryPage({
           {(gallery) => <AdminGalleryGrid gallery={gallery} />}
         </DataRenderer>
       </section>
+       <>
+        {data?.pagination && (
+          <AppPagination
+            page={data.pagination.page}
+            totalPages={data.pagination.totalPages}
+          />
+        )}
+      </>
     </div>
   );
 }

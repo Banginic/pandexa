@@ -1,4 +1,4 @@
-import {  desc, count } from "drizzle-orm";
+import { count,  desc } from "drizzle-orm";
 import { createProcedure } from "@/server/procedure";
 import { z } from "zod";
 import { batches } from "@/drizzle/schema";
@@ -38,7 +38,7 @@ export const getBatches = createProcedure({
     const data = await context.db
       .select()
       .from(batches)
-      .orderBy(desc(batches.createdAt))
+      .orderBy( desc(batches.name))
       .limit(limit)
       .offset(offset);
 

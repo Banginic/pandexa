@@ -1,5 +1,5 @@
 import { createProcedure } from "@/server/procedure";
-import { batches, galleries } from "@/drizzle/schema";
+import { batches } from "@/drizzle/schema";
 import { redisDel } from "@/lib/redis";
 import { BactchSchema } from "../schemas/batchSchema";
 import { eq } from "drizzle-orm";

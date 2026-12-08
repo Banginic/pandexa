@@ -1,4 +1,4 @@
-import BatchPage from "@/features/batches/components/BatchPage";
+import AdminBatchPage from "@/features/batches/components/admin/AdminBatchPage";
 import { BatchSearchParamsSchemaType } from "@/features/batches/schemas/batchSchema";
 
 async function page({
@@ -11,7 +11,7 @@ async function page({
     page: queries.page ?? 1,
     limit: queries.limit ?? 20,
   };
-  return <BatchPage params={params} />;
+  return <AdminBatchPage params={params} />;
 }
 
 export default page;

@@ -1,6 +1,6 @@
 "use client";
 
-import { DataRenderer } from "@/components/index";
+import { AppPagination, DataRenderer } from "@/components/index";
 import { TAGS } from "@/constants/tags";
 import MemberPageSkeleton from "./MemberPageSkeleton";
 import MemberCard from "./MemberCard";
@@ -11,14 +11,13 @@ import PostFilter from "@/features/posts/filters/PostFilter";
 
 function ClientMemberPage({ members }: { members: MemberTypes }) {
   return (
-    <div >
+    <div>
       <section className=" flex flex-col gap-3.5 max-w-2xl mx-auto bg-muted/30 border p-4 rounded-2xl">
-        <SearchFilter  />
+        <SearchFilter />
         <div className="flex gap-4 justify-between">
           <BatchFilter />
           <PostFilter />
         </div>
-
       </section>
       <div className="mt-12">
         <DataRenderer
@@ -37,6 +36,14 @@ function ClientMemberPage({ members }: { members: MemberTypes }) {
             </ul>
           )}
         </DataRenderer>
+        <>
+          {members?.pagination && (
+            <AppPagination
+              page={members.pagination.page}
+              totalPages={members.pagination.totalPages}
+            />
+          )}
+        </>
       </div>
     </div>
   );

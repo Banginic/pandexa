@@ -13,7 +13,7 @@ function MainLayout({ children }: { children: React.ReactNode }) {
       <header className="fixed top-0 left-0  right-0 z-100 ">
         <News />
 
-        <div className=" rounded-b-2xl shadow backdrop-blur-2xl bg-[url('/images/geena-bg.png')] bg-cover bg-center ">
+        <div className=" rounded-b-2xl shadow  bg-linear-to-br from-white/20 backdrop-blur-2xl  ">
           <MainNavbar />
         </div>
       </header>

@@ -1,4 +1,4 @@
-import { APIResponse } from "@/models/types";
+import { APIResponse, PaginationType } from "@/models/types";
 
 export interface GalleryType {
   id: string;
@@ -9,4 +9,5 @@ export interface GalleryType {
 
 export interface GalleryTypes extends APIResponse {
   data: GalleryType[] | [];
+  pagination?: PaginationType
 }

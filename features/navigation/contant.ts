@@ -9,7 +9,8 @@ import {
 } from "lucide-react";
 
 export const mainNavlinks = [
-  { label: "Batches", href: "/alumini" },
+  { label: "Alumni", href: "/alumini" },
+  { label: "Batches", href: "/batches" },
   { label: "Gallery", href: "/gallery" },
   { label: "Events", href: "/events" },
   { label: "Blogs", href: "/blogs", Icon: BookOpen },
@@ -19,7 +20,8 @@ export const mainNavlinks = [
 
 export const mainSidelinks = [
   { label: "Home", href: "/", Icon: House },
-  { label: "Batches", href: "/alumini", Icon: GraduationCap },
+  { label: "Alumini", href: "/alumini", Icon: GraduationCap },
+  { label: "Batches", href: "/batches", Icon: GraduationCap },
   { label: "Gallery", href: "/gallery", Icon: Images },
   { label: "Events", href: "/events", Icon: CalendarDays },
   { label: "Blogs", href: "/blogs", Icon: BookOpen },

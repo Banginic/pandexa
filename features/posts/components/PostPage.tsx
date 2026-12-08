@@ -1,5 +1,5 @@
 'use client'
-import { DataRenderer, Title } from "@/components/index";
+import { AppPagination, DataRenderer, Title } from "@/components/index";
 import { Button } from "@/components/ui/button";
 import { PlusCircle } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
@@ -50,6 +50,14 @@ function PostPage({ params }: { params: PostSearchParamsSchemaType }) {
           <div className="fixed inset-0 backdrop-blur-2xl bg-background/20 overflow-y-auto grid place-items-center py-8">
             <PostForm closeForm={setForm} />
           </div>
+        )}
+      </>
+       <>
+        {data?.pagination && (
+          <AppPagination
+            page={data.pagination.page}
+            totalPages={data.pagination.totalPages}
+          />
         )}
       </>
     </div>
