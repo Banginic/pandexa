@@ -29,7 +29,7 @@ export const deleteBlog = createProcedure({
     await deletePhoto(data[0].photoPublicId)
     await db.delete(blogs).where(eq(blogs.id, input.id));
 
-      await redisDel('blogs:1:')
+          await redisDel('blogs')
 
     return { data: [], status: 203 };
   },

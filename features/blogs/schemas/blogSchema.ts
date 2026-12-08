@@ -21,7 +21,7 @@ export const BlogSchema = z.object({
   body: z
     .string()
     .min(1, { message: "Blog content  is required" })
-    .max(1500, { message: "Blog content name should not be more than 1500 letters" }),
+    .max(1000, { message: "Blog content name should not be more than 1000 letters" }),
 
   photo: z
     .instanceof(File)

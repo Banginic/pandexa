@@ -35,7 +35,7 @@ export const updateBlog = createProcedure({
       .where(and(eq(blogs.id, input.id)))
       .returning();
 
-      await redisDel('testimonials')
+          await redisDel('blogs')
 
     return { data, status: 202 };
   },

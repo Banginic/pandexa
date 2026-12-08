@@ -38,7 +38,7 @@ export const createBlog = createProcedure({
       })
       .returning();
 
-      await redisDel('blogs:1:')
+      await redisDel('blogs')
 
     return { data, status: 201 };
   },

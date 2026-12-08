@@ -15,7 +15,7 @@ function News() {
   return (
     <div>
       {data.data[0].body && (
-        <article className=" py-2 text-center text-sm p-2 group bg-linear-to-r from-background via-primary to-background text-primary-foreground backdrop-blur-2xl max-w-[97rem] mx-auto text-foreground flex justify-center gap-4 items-center ">
+        <article className=" py-2 text-center text-sm p-2 group bg-primary text-primary-foreground backdrop-blur-2xl max-w-[97rem] mx-auto  flex justify-center gap-4 items-center ">
          <Mail className="animate-accordion-up group-hover:animate-bounce size-4" />
           <Link href={"/news"} className="cursor-pointer text-xs lg:text-sm">
             {data.data[0].subject}
