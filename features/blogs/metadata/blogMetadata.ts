@@ -1,17 +1,14 @@
 import { createPageMetadata } from "@/metadata/createMetadata";
 
-
 const metadataDetails = {
-  title: "Election News & Insights - Ballota",
+  title: "Blog - News, Stories & Updates - PANDEXA",
   description:
-    "Explore election news, voting guides, electoral updates, and insights on the Ballota blog. Stay informed about online elections, voter management, and modern election solutions.",
+    "Explore the PANDEXA blog for alumni stories, school updates, association news, educational initiatives, community development projects, and events involving former students of Presbyterian High School Andek-Ngie.",
   path: "/blogs",
   ogDescription:
-    "Discover election news, voting guides, and insights to help organizations conduct secure, transparent, and efficient elections with Ballota.",
+    "Stay connected with PANDEXA through alumni stories, association updates, educational initiatives, and community development news from PHS Andek-Ngie.",
   twitterDescription:
-    "Explore election news, voting guides, and insights on the Ballota blog. Stay informed and make elections simpler with Ballota.",
+    "Discover alumni stories, news, events, and community development updates on the PANDEXA blog. Stay connected and help build a stronger PHS Andek-Ngie community.",
 };
-
-
 
 export const BlogMetadata = createPageMetadata(metadataDetails);

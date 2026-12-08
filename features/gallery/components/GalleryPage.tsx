@@ -6,10 +6,10 @@ import { DataRenderer } from "@/components/index";
 import Gallery from "./Gallery";
 import GallerySkeleton from "./GallerySkeleton";
 
-export default function GalleryPage() {
+export default function GalleryPage({params}: {params: {limit: number; page: number}}) {
   const { data, isError, isFetching } = useQuery({
-    queryKey: ["Photo"],
-    queryFn: () => getGalleries({ limit: "16" }),
+    queryKey: ["Photo", params],
+    queryFn: () => getGalleries(params),
   });
 
   return (

@@ -3,15 +3,14 @@
 import { createPageMetadata } from "@/metadata/createMetadata";
 
 const metadataDetails = {
-  title:
-    "Gallery - St. Sylvester Medical Foundation, Douala",
+  title: "Gallery - PANDEXA, PHS Andek-Ngie Alumni",
   description:
-    "Explore the St. Sylvester Medical Foundation gallery, featuring our medical facilities, healthcare team, services, and the environment where we care for our patients in Douala.",
+    "Explore the PANDEXA gallery, featuring memorable moments, alumni reunions, school events, activities, and highlights from the Presbyterian High School Andek-Ngie community.",
   path: "/gallery",
   ogDescription:
-    "Take a look inside St. Sylvester Medical Foundation in Douala through our gallery of medical facilities, healthcare professionals, services, and patient care environment.",
+    "Relive the memories and celebrate the PANDEXA community through photos of alumni gatherings, school events, reunions, and memorable moments at Presbyterian High School Andek-Ngie.",
   twitterDescription:
-    "Explore St. Sylvester Medical Foundation in Douala through photos of our facilities, medical team, services, and healthcare environment.",
+    "Explore PANDEXA's gallery and discover memorable moments, alumni reunions, school events, and the shared heritage of PHS Andek-Ngie.",
 };
 
 export const GalleryMetadata = createPageMetadata(metadataDetails);

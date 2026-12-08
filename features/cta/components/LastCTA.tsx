@@ -50,7 +50,7 @@ function LastCTA() {
           whileTap={reduceMotion ? undefined : { scale: 0.97 }}
         >
           <Button asChild size="lg">
-            <Link href="/register">Register as an Alumnus</Link>
+            <Link href="/auth/register">Register as an Alumnus</Link>
           </Button>
         </motion.div>
         <motion.div
