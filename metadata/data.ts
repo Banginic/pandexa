@@ -6,7 +6,7 @@ export const METADATA_DETAILS = {
     author: "PANDEXA",
     url: websiteURL,
     logo: `${websiteURL}/logo.png`,
-    image: `${websiteURL}/og-image.png`,
+    image: `${websiteURL}/logo.png`,
     projectDescription:
       "PANDEXA (PHS ANDEK Alumni Network & Development Exchange Association) is a platform connecting former students of Presbyterian High School Andek-Ngie in Ngie Subdivision, Cameroon. Reconnect with classmates, explore alumni batches, share school memories, celebrate achievements, and unite to promote and support the development of our school.",
   },
