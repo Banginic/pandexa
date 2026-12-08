@@ -1,4 +1,4 @@
-import { and, count, eq, ilike, or } from "drizzle-orm";
+import { and, asc, count, eq, ilike, or } from "drizzle-orm";
 import { createProcedure } from "@/server/procedure";
 import { batches, members, posts, users } from "@/drizzle/schema";
 import { MemberSearchParamsSchema } from "../schemas/memberSchema";
@@ -51,6 +51,7 @@ export const getMembers = createProcedure({
       .leftJoin(batches, eq(batches.id, members.batchId))
       .leftJoin(posts, eq(posts.id, members.postId))
       .where(and(...filters))
+    .order(asc(members.createdAt))
       .limit(input.limit)
       .offset(offset);
 
