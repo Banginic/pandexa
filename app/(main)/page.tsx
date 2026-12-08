@@ -1,7 +1,19 @@
-import { Hero, PurposeSection, MemberSection, GallerySection, TestimonialSection, BlogSection, SupportSection, LastCTA  } from "@/components/index";
+export const revalidate = 86400;
+
+import {
+  Hero,
+  PurposeSection,
+  MemberSection,
+  GallerySection,
+  TestimonialSection,
+  BlogSection,
+  SupportSection,
+  LastCTA,
+} from "@/components/index";
 import FAQSection from "@/features/faq/components/FAQSection";
 import WhatsAppButton from "@/features/footer/components/WhatsAppButton";
 import { HomeMetadata } from "@/features/home/metadata/homeMetadata";
+
 export const metadata = HomeMetadata;
 function MainPage() {
   return (
@@ -11,7 +23,7 @@ function MainPage() {
       </div>
       <PurposeSection />
       <MemberSection />
-   
+
       <GallerySection />
       <TestimonialSection />
       <BlogSection />

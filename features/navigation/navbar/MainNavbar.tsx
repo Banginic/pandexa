@@ -26,7 +26,7 @@ function MainNavbar() {
           {" "}
           <ThemeToggle />
           <Button size="sm" className=" lg:hidden h-8 " asChild>
-            <Link href={"/auth/sign-in"}>Login</Link>
+            <Link href={"/auth/sign-in"}>Login / Register</Link>
           </Button>
           <Button
             variant={"outline"}

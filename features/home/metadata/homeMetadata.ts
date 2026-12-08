@@ -1,14 +1,14 @@
 import { createPageMetadata } from "@/metadata/createMetadata";
 
 const metadataDetails = {
-  title: "PANDEXA - PHS ANDEK Alumni Network & Development Exchange Association",
+  title: "Join PANDEXA -  PHS Andek Ex-Students Association",
   description:
-    "PANDEXA (PHS ANDEK Alumni Network & Development Exchange Association) is a platform connecting former students of Presbyterian High School Andek-Ngie in Ngie Subdivision, Cameroon. Reconnect with classmates, explore alumni batches, share school memories, celebrate achievements, and unite to promote and support the development of our school.",
+    "Reconnect with former classmates and become part of PANDEXA, the PHS Andek Ex-Students Association. Register today to join our growing alumni community, celebrate shared memories, participate in events, and contribute to the development of Presbyterian High School Andek-Ngie.",
   path: "/",
   ogDescription:
-    "PANDEXA (PHS ANDEK Alumni Network & Development Exchange Association) is a platform connecting former students of Presbyterian High School Andek-Ngie in Ngie Subdivision, Cameroon. Reconnect with classmates, explore alumni batches, share school memories, celebrate achievements, and unite to promote and support the development of our school.",
+    "Reconnect with former classmates and become part of PANDEXA, the PHS Andek Ex-Students Association. Register today to join our growing alumni community, celebrate shared memories, participate in events, and contribute to the development of Presbyterian High School Andek-Ngie.",
   twitterDescription:
-    "PANDEXA (PHS ANDEK Alumni Network & Development Exchange Association) is a platform connecting former students of Presbyterian High School Andek-Ngie in Ngie Subdivision, Cameroon. Reconnect with classmates, explore alumni batches, share school memories, celebrate achievements, and unite to promote and support the development of our school.",
+    "Reconnect with former classmates and become part of PANDEXA, the PHS Andek Ex-Students Association. Register today to join our growing alumni community, celebrate shared memories, participate in events, and contribute to the development of Presbyterian High School Andek-Ngie.",
 };
 
 export const HomeMetadata = createPageMetadata(metadataDetails);
