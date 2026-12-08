@@ -1,7 +1,10 @@
 export const CONTACT_SUBJECTS = [
-  "Registration",
-  "Elections",
-  "Contributions",
-  "Account",
+  "Alumni Membership",
+  "Association Activities",
+  "Events & Reunions",
+  "School Development",
+  "Contributions & Donations",
+  "Partnerships & Sponsorships",
+  "Volunteering",
   "Others",
 ] as const;

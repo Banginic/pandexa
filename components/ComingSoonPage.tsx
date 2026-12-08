@@ -19,7 +19,7 @@ const CONFIG = {
   brand: projectDetails.projectName,
   title: "Something new is on its way",
   description:
-    "We're putting the finishing touches on our new website. Check back soon.",
+    "We're planing somthing great for you guys. Check back soon.",
   // Set to null to hide the countdown
   launchDate: "2027-01-15T09:00:00" as string | null,
   contactLabel: "Contact us",
@@ -118,7 +118,7 @@ export default function ComingSoonPage() {
         {CONFIG.launchDate && <Countdown target={CONFIG.launchDate} />}
 
         <Button asChild size="lg">
-          <a href={CONFIG.contactHref}>{CONFIG.contactLabel}</a>
+          <a href={'/contact-us'}>{CONFIG.contactLabel}</a>
         </Button>
       </motion.div>
     </div>

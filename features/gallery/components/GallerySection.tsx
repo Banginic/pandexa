@@ -12,11 +12,11 @@ import { Image } from "lucide-react";
 export default function GallerySection() {
   const { data, isError, isFetching } = useQuery({
     queryKey: ["Photo"],
-    queryFn: () => getGalleries({ limit: "8" }),
+    queryFn: () => getGalleries({ limit: 8, page: 1 }),
   });
 
   return (
-    <section className=" py-24 md:py-32">
+    <section className=" py-24 md:py-32 px-4">
       <div className="mx-auto max-w-7xl px-1 lg:px-6">
         <SectionHeading
         eyebrow="Memories"

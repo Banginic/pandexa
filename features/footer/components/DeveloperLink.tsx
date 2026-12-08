@@ -9,7 +9,7 @@ function DeveloperLink() {
       target="blank"
       className="text-sm space-x-2 mx-auto border mt-8 lg:mt-0 border-ring/20 hover:border-indigo-100 p-2 rounded trans"
     >
-      <span className="text-xs text-muted-foreground">Developed by</span>
+      <span className="text-xs text-white/70">Developed by</span>
       <div className="flex items-center gap-2">
         <img
           loading="lazy"

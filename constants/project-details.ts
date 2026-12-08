@@ -10,7 +10,7 @@ export const projectDetails = {
     instagram: 'https://instagram.com',
     phone: '+237 672 64 09 14',
     tiktok: 'https://tiktok.com',
-    whatsApp: '237672640914',
+    whatsApp: '672640914',
     youTube: 'https://youtube.com',
     twitter: 'https://x.com',
     createdAt: new Date().toLocaleDateString(),

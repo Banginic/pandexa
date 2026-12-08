@@ -2,53 +2,53 @@ import { FAQItem } from "./types";
 
 export const faqData: FAQItem[] = [
   {
-    question: "What is Ballota?",
+    question: "What is PANDEXA?",
     answer:
-      "Ballota is an online voting platform that lets organizations and communities hold transparent, secure elections, and lets voters take part from any device with an internet connection.",
+      "PANDEXA (PHS Andek Ex-Students Association) is an alumni organisation that brings together former students of Presbyterian High School Andek-Ngie to maintain lifelong connections, promote unity, and contribute to the development of their alma mater.",
   },
   {
-    question: "Who can create an election on Ballota?",
+    question: "Who can become a member of PANDEXA?",
     answer:
-      "Any registered organizer, such as an association, school, company or community group, can create an election, define its positions and candidates, and set the voting period.",
+      "PANDEXA is open to former students of Presbyterian High School Andek-Ngie, regardless of their year of admission or graduation. All alumni are welcome to reconnect, participate, and contribute to the association's activities.",
   },
   {
-    question: "Who is eligible to vote?",
+    question: "How can I register as a PANDEXA member?",
     answer:
-      "Only voters approved by the election organizer can vote. Eligibility is set by the organizer and follows the rules of the organization running the election.",
+      "You can register through the PANDEXA website by completing the membership registration process. Provide the required personal and academic information to help us identify your former student records and connect you with the alumni community.",
   },
   {
-    question: "How do I cast my vote?",
+    question: "What is the main objective of PANDEXA?",
     answer:
-      "Sign in to your account, open the election you are eligible for, review the candidates, select your choice and confirm. You will see a confirmation once your vote has been recorded.",
+      "Our primary objective is to unite former students, strengthen alumni relationships, support Presbyterian High School Andek-Ngie, and promote educational and community development initiatives that create lasting positive impact.",
   },
   {
-    question: "Can I change my vote after submitting it?",
+    question: "How can I reconnect with my former classmates?",
     answer:
-      "No. Once you confirm your vote it is final and cannot be changed or cast a second time, which keeps every election fair.",
+      "PANDEXA provides a platform for alumni to reconnect with former classmates, discover members from different graduating batches, share experiences, and rebuild friendships that began during their time at PHS Andek.",
   },
   {
-    question: "Is my vote secure and private?",
+    question: "How can I contribute to the development of PHS Andek?",
     answer:
-      "Yes. Your vote is protected and recorded securely, and each eligible voter can vote only once per election. Your individual choice is not displayed to other voters.",
+      "You can support the school through financial contributions, donations of educational materials, infrastructure projects, mentorship programmes, and other initiatives organised by PANDEXA to improve the learning environment for current and future students.",
   },
   {
-    question: "Can I vote from my phone?",
+    question: "Does PANDEXA organise alumni events and reunions?",
     answer:
-      "Yes. Ballota works on smartphones, tablets and computers, so you can vote from anywhere during the voting period.",
+      "Yes. PANDEXA promotes alumni gatherings, reunions, networking activities, and other social events that bring former students together. Visit the Events section of our website to discover upcoming activities and important association announcements.",
   },
   {
-    question: "When and how are results published?",
+    question: "How can I find alumni from my graduating year?",
     answer:
-      "Results are available as soon as the election closes, or live while voting is open if the organizer has enabled live results. Each election page shows its current status.",
+      "Visit the Alumni section of the website to explore registered members and browse alumni by their academic or graduation years. This makes it easier to identify former classmates and reconnect with people from your batch.",
   },
   {
-    question: "How can I view candidates and their details?",
+    question: "Can I support PANDEXA even if I live abroad?",
     answer:
-      "Open the Candidates page, or the page of a specific election, to see each candidate's profile and the position they are running for before you vote.",
+      "Absolutely! PANDEXA welcomes support from alumni living anywhere in the world. You can participate in online activities, contribute to development initiatives, support fundraising campaigns, and remain actively connected to the association regardless of your location.",
   },
   {
-    question: "What should I do if I have trouble voting or signing in?",
+    question: "How can I contact PANDEXA or get involved in its activities?",
     answer:
-      "Check your internet connection and confirm you are using the right account, then try again. If the problem continues, contact us through the Contact page and we will help you as quickly as possible.",
+      "You can reach the PANDEXA leadership through the Contact page on our website. You can also follow association announcements, participate in organised activities, and engage with fellow alumni to stay informed about opportunities to contribute.",
   },
-] as const;
+];

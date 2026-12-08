@@ -10,7 +10,7 @@ import { ThemeToggle } from "@/providers/ThemeToggle";
 
 function MainNavbar() {
   return (
-    <div className="max-w-7xl mx-auto h-[8dvh] lg:h-[12dvh] flex py-10 items-center relative  ">
+    <div className="max-w-7xl mx-auto h-[8dvh] lg:h-[12dvh] flex py-10 items-center relative bg-linear-to-br from-white/20 backdrop-blur-2xl  ">
       <nav
         className={`flex items-center justify-between lg:justify-around   px-4 lg:p-4 w-full`}
       >

@@ -9,8 +9,8 @@ function page() {
   return (
     <div className="py-16 2xl:py-32 p-1">
       <PageHeading
-        title="Let’s Build Something Great Together"
-        subtitle="Have a construction or building project in mind? Get in touch with Ndicam Construction and let’s discuss how we can bring your vision to life from design and engineering to construction and finishing."
+        title="Get in Touch with PANDEXA"
+        subtitle="Stay connected with your alumni community. Whether you have questions, ideas, partnership opportunities, or wish to contribute to the development of PHS Andek-Ngie, we'd love to hear from you."
       />
       <ContactPage />
     </div>

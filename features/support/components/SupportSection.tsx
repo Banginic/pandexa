@@ -72,9 +72,9 @@ function SupportSection() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: reduceMotion ? 0 : 0.6 }}
-      className="relative isolate overflow-hidden py-20 text-primary-foreground rounded-4xl"
+      className="relative isolate overflow-hidden py-20 mx-4 lg:mx-0  rounded-4xl"
     >
-      <div className="absolute inset-0 -z-10 bg-primary/90" />
+      <div className="absolute inset-0 -z-10 bg-muted" />
       <div className="mx-auto max-w-7xl px-4">
         <motion.div
           variants={headingContainer}
@@ -113,7 +113,7 @@ function SupportSection() {
                   ? undefined
                   : { y: -6, backgroundColor: "rgba(255,255,255,0.12)" }
               }
-              className="group rounded-xl border border-primary-foreground/20 bg-primary-foreground/5 p-4 text-center"
+              className="group bg-card rounded-xl border border-primary-foreground/20  p-4 text-center"
             >
               <motion.div
                 whileHover={reduceMotion ? undefined : { scale: 1.2, rotate: -6 }}
@@ -139,7 +139,7 @@ function SupportSection() {
             className="mt-10"
           >
             <Button asChild size="lg" variant="default">
-              <Link href="/support">Support Our School</Link>
+              <Link href="/events">Support Our School</Link>
             </Button>
           </motion.div>
         </motion.div>

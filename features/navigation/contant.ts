@@ -5,6 +5,7 @@ import {
   CalendarDays,
   HandHeart,
   BookOpen,
+  Phone,
 } from "lucide-react";
 
 export const mainNavlinks = [
@@ -12,6 +13,7 @@ export const mainNavlinks = [
   { label: "Gallery", href: "/gallery" },
   { label: "Events", href: "/events" },
   { label: "Blogs", href: "/blogs", Icon: BookOpen },
+  { label: "Contact", href: "/contact-us", Icon: Phone },
   // { label: "Support", href: "/support" },
 ];
 
@@ -21,5 +23,6 @@ export const mainSidelinks = [
   { label: "Gallery", href: "/gallery", Icon: Images },
   { label: "Events", href: "/events", Icon: CalendarDays },
   { label: "Blogs", href: "/blogs", Icon: BookOpen },
+  { label: "Contact", href: "/contact-us", Icon: Phone },
   // { label: "Support", href: "/support", Icon: HandHeart },
 ];

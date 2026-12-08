@@ -1,14 +1,14 @@
 import { createPageMetadata } from "@/metadata/createMetadata";
 
 const metadataDetails = {
-  title: "Contact Us - Ballota",
+  title: "Contact Us - PANDEXA",
   description:
-    "Get in touch with Ballota for questions, support, or more information about our secure online voting platform.",
+    "Get in touch with PANDEXA, the PHS Andek Ex-Students Association, for membership enquiries, alumni connections, partnership opportunities, and initiatives supporting the development of Presbyterian High School Andek-Ngie.",
   path: "/contact-us",
   ogDescription:
-    "Contact Ballota for questions, support, and more information about secure online elections.",
+    "Connect with PANDEXA. Reach out to fellow alumni, explore partnership opportunities, and discover ways to contribute to the growth and development of PHS Andek-Ngie.",
   twitterDescription:
-    "Get in touch with Ballota for support and information about our online voting platform.",
+    "Get in touch with PANDEXA for alumni enquiries, membership, partnerships, and opportunities to support PHS Andek-Ngie.",
 };
 
 export const ContactMetadata = createPageMetadata(metadataDetails);
