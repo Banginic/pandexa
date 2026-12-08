@@ -1,4 +1,9 @@
-import arcjet, { detectBot, shield, tokenBucket } from "@arcjet/next";
+import arcjet, {
+  detectBot,
+  shield,
+  tokenBucket,
+  cloudflare,
+} from "@arcjet/next";
 import { isSpoofedBot } from "@arcjet/inspect";
 import { NextRequest, NextResponse } from "next/server";
 import type { Session } from "next-auth";
@@ -11,11 +16,12 @@ type AuthRequest = NextRequest & {
 // Arcjet setup
 const aj = arcjet({
   key: process.env.ARCJET_KEY!,
+  proxies: [cloudflare()],
   rules: [
     shield({ mode: "LIVE" }),
     detectBot({
       mode: "LIVE",
-      allow: ["CATEGORY:SEARCH_ENGINE", "CATEGORY:MONITOR", "CATEGORY:PREVIEW"],
+      deny: ["CATEGORY:BOTNET", "CATEGORY:AI"],
     }),
     tokenBucket({
       mode: "LIVE",
@@ -39,10 +45,7 @@ export default auth(async function proxy(req: AuthRequest) {
     );
   }
 
-  if (
-    (decision.ip?.isHosting() ?? false) ||
-    (decision.results ?? []).some(isSpoofedBot)
-  ) {
+  if ((decision.results ?? []).some(isSpoofedBot)) {
     return NextResponse.json(
       { success: false, message: "Forbidden" },
       { status: 403 },
@@ -59,9 +62,7 @@ export default auth(async function proxy(req: AuthRequest) {
   const isAdminRoute = nextUrl.pathname.startsWith(
     "/b5e8c5e0-9f42-7d6f-8401-5e7h2b6d8b00",
   );
-  const isElectionCommitteeRoute = nextUrl.pathname.startsWith(
-    "/members",
-  );
+  const isElectionCommitteeRoute = nextUrl.pathname.startsWith("/members");
 
   const isMembersRoute = nextUrl.pathname.startsWith("/members");
 

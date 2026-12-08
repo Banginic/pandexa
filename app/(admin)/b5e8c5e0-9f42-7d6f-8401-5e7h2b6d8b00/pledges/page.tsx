@@ -1,4 +1,4 @@
-import AdminProjectPage from "@/features/projects/components/admin/AdminProjectPage";
+import AdminPledgePage from "@/features/pledges/components/admin/AdminPedgePage";
 
 async function page({
   searchParams,
@@ -13,7 +13,7 @@ async function page({
   };
   return (
     <div>
-      <AdminProjectPage params={params} />
+      <AdminPledgePage params={params} />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 "use client";
-import { LogOut, PanelsTopLeft, Images, Trophy } from "lucide-react";
+import { LogOut, PanelsTopLeft, Images, Trophy, FolderArchive } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 import AdminLogOutButton from "@/auth/AdminLogOutButton";
@@ -23,6 +23,7 @@ function MemberSidebar({
     },
 
     { name: "Gallery", Icon: Images, href: `${memberUrl}/gallery` },
+    // { name: "Projects / Events", Icon: FolderArchive, href: `${memberUrl}/projects` },
     { name: "Testimonials", Icon: Trophy, href: `${memberUrl}/testimonials` },
   ];
 

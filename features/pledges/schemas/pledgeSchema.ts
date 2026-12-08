@@ -8,18 +8,12 @@ const dateField = (label: string) =>
     .min(1, { message: `${label} is required` })
     .refine(isValidDate, { message: `${label} is not a valid date` });
 
-export const PledgeBackendSchema = z.object({
-  projectId: z.string(),
-  amount: z
-    .number()
-    .min(5000, { message: "Minimum amount is 5000 FCFA" })
-    .max(2500000, { message: "Maximum amount is 2,500,000 FCFA" }),
-  date: dateField("Lates date to give"),
-});
-
-export type PledgeBackendSchemaType = z.infer<typeof PledgeBackendSchema>;
 
 export const PledgeSchema = z.object({
+  projectId: z.string(),
+  message: z
+    .string({ message: "Message is required" })
+    .max(250, { message: "Message should not be more than 250 characters" }),
   amount: z
     .number()
     .min(5000, { message: "Minimum amount is 5000 FCFA" })

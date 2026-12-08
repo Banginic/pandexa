@@ -8,15 +8,13 @@ import MemberDetails from "./MemberDetails";
 function MemberDetailsPage({ members }: { members: MemberTypes }) {
   return (
     <div>
-      <div className="mt-12">
+      <div className="mt-1">
         <DataRenderer
           title={TAGS.member}
           isError={!members}
           data={members.data}
         >
-          {(members) => (
-            <MemberDetails members={members} />
-          )}
+          {(members) => <MemberDetails members={members} />}
         </DataRenderer>
       </div>
     </div>

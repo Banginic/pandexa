@@ -164,7 +164,7 @@ export default function MemberDetails({ members }: { members: MemberType[] }) {
 
   return (
     <div className="min-h-screen bg-background pb-16">
-      <div className="mx-auto max-w-5xl bg-card shadow-sm sm:rounded-b-2xl">
+      <div className="mx-auto max-w-5xl bg-card rounded-b-2xl shadow-sm sm:rounded-b-2xl">
         {/* ---------------- Cover photo ---------------- */}
         <div className="relative h-48 overflow-hidden bg-linear-to-br from-muted via-muted/30 to-muted/10 sm:h-72 md:h-80 sm:rounded-b-xl">
           {hasCover && (
@@ -286,16 +286,7 @@ export default function MemberDetails({ members }: { members: MemberType[] }) {
 
         {/* Right column */}
         <div className="space-y-4 md:col-span-3">
-          <section className="rounded-xl bg-card p-5 shadow-sm">
-            <h2 className="mb-4 text-lg font-bold text-foreground">
-              {t.contact}
-            </h2>
-            <ul className="grid gap-4 sm:grid-cols-2">
-              <InfoRow icon={Mail} label={t.email} value={member.email} />
-              <InfoRow icon={Phone} label={t.phone} value={member.phone} />
-              <InfoRow icon={MapPin} label={t.address} value={member.address} />
-            </ul>
-          </section>
+          
 
           <section className="rounded-xl bg-card p-5 shadow-sm">
             <ul className="grid gap-4 sm:grid-cols-2">
@@ -310,16 +301,6 @@ export default function MemberDetails({ members }: { members: MemberType[] }) {
                 value={formatDate(member.updatedAt)}
               />
             </ul>
-          </section>
-
-          {/* ---------------- Account actions (no functionality yet) ---------------- */}
-          <section className="rounded-xl bg-card p-5 shadow-sm">
-            <h2 className="text-lg font-bold text-foreground">
-              {t.accountTitle}
-            </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {t.accountText}
-            </p>
           </section>
         </div>
       </div>

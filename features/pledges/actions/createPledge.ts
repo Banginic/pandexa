@@ -1,8 +1,8 @@
 import { serverPost } from "@/components/index";
 import { PledgeTypes } from "../types";
-import { PledgeBackendSchemaType } from "../schemas/pledgeSchema";
+import { PledgeSchemaType } from "../schemas/pledgeSchema";
 
-export async function createPledge(body: PledgeBackendSchemaType) {
+export async function createPledge(body: PledgeSchemaType) {
   return serverPost<PledgeTypes>({
     endpoint: "/pledges",
     method: "POST",

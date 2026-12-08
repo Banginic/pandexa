@@ -1,13 +1,13 @@
 import { createProcedure } from "@/server/procedure";
 import { pledges, projects } from "@/drizzle/schema";
 import { redisDel } from "@/lib/redis";
-import { count, eq } from "drizzle-orm";
+import { and, count, eq } from "drizzle-orm";
 import { TAGS } from "@/constants/tags";
-import { PledgeBackendSchema } from "../schemas/pledgeSchema";
+import { PledgeSchema } from "../schemas/pledgeSchema";
 
 //................................................................................................
 export const createPledge = createProcedure({
-  schema: PledgeBackendSchema,
+  schema: PledgeSchema,
   protectClient: true,
 
   handler: async ({ context, input }) => {
@@ -29,11 +29,23 @@ export const createPledge = createProcedure({
       throw new Error("NO Project Available");
     }
 
+    const [alreadyPledge] = await context.db
+      .select({ id: pledges.id })
+      .from(pledges)
+      .where(
+        and(eq(pledges.projectId, input.projectId), eq(pledges.userId, userId)),
+      );
+
+    if (alreadyPledge) {
+      throw new Error("Already pledge... Save money for the next");
+    }
+
     // Save gallery photo
     const data = await context.db
       .insert(pledges)
       .values({
         amount: input.amount,
+        message: input.message,
         date: parsedDate,
         projectId: input.projectId,
         userId,

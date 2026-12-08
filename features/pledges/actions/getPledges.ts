@@ -4,7 +4,7 @@ import { PledgeTypes } from "../types";
 export async function getPledges(searchParams: {
   limit: number;
   page: number;
-  pledgeId?: string;
+  projectId?: string;
 }) {
   const params = new URLSearchParams();
 

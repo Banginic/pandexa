@@ -5,6 +5,7 @@ import { and, eq } from "drizzle-orm";
 import { TAGS } from "@/constants/tags";
 import { MemberBackendSchema } from "../schemas/memberSchema";
 import { hashPassword } from "@/lib/bcrypt";
+import { slugify } from "@/lib/slugify";
 
 //................................................................................................
 export const createMember = createProcedure({
@@ -37,6 +38,7 @@ export const createMember = createProcedure({
         .insert(members)
         .values({
           name: input.name,
+          slug: slugify(input.name),
           nickname: input.nickname ?? "",
           address: input.address,
           profession: input.profession,

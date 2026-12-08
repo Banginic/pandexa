@@ -19,8 +19,9 @@ async function page({
   };
 
   const data = await getServerMembers(params);
+  console.log(data)
   return (
-    <div className="min-h-screen py-16 lg:py-24 px-4">
+    <div className="min-h-screen py-16 lg:py-20 px-4">
       <PageHeading title="EX Students" />
 
       <ClientMemberPage members={data} />

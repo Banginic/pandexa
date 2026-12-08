@@ -12,7 +12,7 @@ import PostFilter from "@/features/posts/filters/PostFilter";
 function ClientMemberPage({ members }: { members: MemberTypes }) {
   return (
     <div >
-      <section className=" flex flex-col gap-3.5 max-w-2xl mx-auto">
+      <section className=" flex flex-col gap-3.5 max-w-2xl mx-auto bg-muted/30 border p-4 rounded-2xl">
         <SearchFilter  />
         <div className="flex gap-4 justify-between">
           <BatchFilter />

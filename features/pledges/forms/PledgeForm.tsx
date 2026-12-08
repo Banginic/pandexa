@@ -18,13 +18,15 @@ import { createPledge } from "../actions/createPledge";
 import { PledgeSchema, PledgeSchemaType } from "../schemas/pledgeSchema";
 import { PledgeTypes } from "../types";
 import ProjectFilterState from "@/features/projects/filters/ProjectFilterState";
+import { Textarea } from "@/components/ui/textarea";
 
 function PledgeForm({
   closeForm,
+  projectId,
 }: {
+  projectId: string;
   closeForm: Dispatch<SetStateAction<boolean>>;
 }) {
-  const [projectId, setProjectId] = useState("");
   function handleSubmitSuccess() {
     reset();
     closeForm(false);
@@ -43,6 +45,7 @@ function PledgeForm({
     formState: { errors },
   } = useForm<PledgeSchemaType>({
     resolver: zodResolver(PledgeSchema),
+    defaultValues: { projectId },
   });
 
   const onSubmit = async (data: PledgeSchemaType) => {
@@ -65,23 +68,30 @@ function PledgeForm({
       </CardHeader>
       <>
         <form className="mt-4" onSubmit={handleSubmit(onSubmit)}>
-          <div className="flex flex-col gap-2 mb-4">
-            <Label className="ml-1.5 text-muted-foreground">Amount</Label>
-            <Input
-              type="number"
-              placeholder="5000"
-              {...register("amount", {
-                required: "",
-              })}
-            />
-            {errors.amount && (
-              <p className="text-red-500 text-sm m-1">
-                {errors.amount.message}
-              </p>
-            )}
-          </div>
+          <Input
+            hidden
+
+            {...register("projectId", {
+              required: "",
+            })}
+          />
 
           <div className="grid grid-cols-2 gap-4 mb-4">
+            <div className="flex flex-col gap-2 ">
+              <Label className="ml-1.5 text-muted-foreground">Amount</Label>
+              <Input
+                type="number"
+                placeholder="5000"
+                {...register("amount", {
+                  valueAsNumber: true
+                })}
+              />
+              {errors.amount && (
+                <p className="text-red-500 text-sm m-1">
+                  {errors.amount.message}
+                </p>
+              )}
+            </div>
             <div className="flex flex-col gap-2">
               <Label className="ml-1.5 text-muted-foreground">
                 Sending Date
@@ -98,11 +108,23 @@ function PledgeForm({
                 </p>
               )}
             </div>
-
-            <ProjectFilterState
-              currentState={projectId}
-              setState={setProjectId}
-            />
+          </div>
+          <div className="mb-4">
+            <div className="flex flex-col gap-2">
+              <Label className="ml-1.5 text-muted-foreground">Message</Label>
+              <Textarea
+                rows={3}
+                placeholder="Enter a brief message"
+                {...register("message", {
+                  required: "Date is required",
+                })}
+              ></Textarea>
+              {errors.message && (
+                <p className="text-red-500 text-sm m-1">
+                  {errors.message.message}
+                </p>
+              )}
+            </div>
           </div>
 
           <div className="mt-8 flex flex-wrap justify-end gap-4 items-center">

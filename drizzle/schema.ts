@@ -192,6 +192,7 @@ export const projects = pgTable("projects", {
 export const pledges = pgTable("pledges", {
   id: uuid("id").defaultRandom().primaryKey(),
   amount: integer().notNull(),
+  message: varchar({ length: 255 }).notNull(),
   projectId: uuid("project_id").references(() => projects.id, { onDelete: "set null" }),
   userId: uuid("user_id").references(() => users.id, { onDelete: "cascade" }),
   date: date({

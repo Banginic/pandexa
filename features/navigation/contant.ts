@@ -8,8 +8,8 @@ import {
 
 export const mainNavlinks = [
   { label: "Batches", href: "/alumini" },
-  { label: "Gallery", href: "/support" },
-  { label: "Events", href: "/support" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Events", href: "/events" },
   { label: "Support", href: "/support" },
 ];
 

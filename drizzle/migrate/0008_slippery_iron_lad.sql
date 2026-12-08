@@ -1,0 +1,1 @@
+ALTER TABLE "pledges" ADD COLUMN "message" varchar(255) NOT NULL;

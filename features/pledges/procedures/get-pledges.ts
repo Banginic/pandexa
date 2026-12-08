@@ -1,7 +1,7 @@
 import { and, desc, count, eq } from "drizzle-orm";
 import { createProcedure } from "@/server/procedure";
 import { z } from "zod";
-import { pledges, projects, users } from "@/drizzle/schema";
+import { members, pledges, projects, users } from "@/drizzle/schema";
 import { redisGet, redisSet } from "@/lib/redis";
 import { TAGS } from "@/constants/tags";
 
@@ -50,12 +50,15 @@ export const getPledges = createProcedure({
         userName: users.name,
         projectName: projects.title,
         amount: pledges.amount,
+        message: pledges.message,
+        phone: members.phone,
         data: pledges.date,
         createdAt: pledges.createdAt,
       })
       .from(pledges)
       .leftJoin(users, eq(users.id, pledges.userId))
       .leftJoin(projects, eq(projects.id, pledges.projectId))
+      .leftJoin(members, eq(members.userId, users.id))
       .where(and(...filters))
       .orderBy(desc(pledges.createdAt))
       .limit(limit)
