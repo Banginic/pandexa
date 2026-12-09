@@ -3,6 +3,7 @@ import { createProcedure } from "@/server/procedure";
 import { z } from "zod";
 import { members, users } from "@/drizzle/schema";
 import { deletePhoto } from "@/lib/cloudinary/deletePhoto";
+import { invalidateMemberCache } from "../lib/invalidateMemberCache";
 
 //................................................................................................
 export const deleteProfile = createProcedure({
@@ -25,6 +26,7 @@ export const deleteProfile = createProcedure({
       const [member] = await tx
         .select({
           id: members.id,
+          slug: members.slug,
           userId: members.userId,
           profilePhototPublicId: members.profilePhototPublicId,
           coverPhototPublicId: members.coverPhototPublicId,
@@ -45,6 +47,7 @@ export const deleteProfile = createProcedure({
 
       // Delete member
       await tx.delete(members).where(eq(members.id, member.id));
+       await invalidateMemberCache(member.slug)
 
       // Delete associated user
       await tx.delete(users).where(eq(users.id, userId));
@@ -71,9 +74,10 @@ export const deleteProfile = createProcedure({
 
     results.forEach((result) => {
       if (result.status === "rejected") {
-        console.error("Cloudinary photo deletion failed:", result.reason);
       }
     });
+
+   
 
     return { data: [], status: 203 };
   },

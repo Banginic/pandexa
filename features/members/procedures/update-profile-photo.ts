@@ -4,6 +4,7 @@ import { deletePhoto } from "@/lib/cloudinary/deletePhoto";
 import { members } from "@/drizzle/schema";
 import { PhotoSchema } from "../schemas/photoSchema";
 import { and, eq } from "drizzle-orm";
+import { invalidateMemberCache } from "../lib/invalidateMemberCache";
 
 //................................................................................................
 export const updateProfilePhoto = createProcedure({
@@ -20,6 +21,7 @@ export const updateProfilePhoto = createProcedure({
     const [existMember] = await context.db
       .select({
         id: members.id,
+        slug: members.slug,
         profilePhotoPublicId: members.profilePhototPublicId,
       })
       .from(members)
@@ -60,6 +62,8 @@ export const updateProfilePhoto = createProcedure({
         console.error("Failed to delete previous profile photo:", error);
       }
     }
+
+    await invalidateMemberCache(existMember.slug);
 
     return { data, status: 202 };
   },

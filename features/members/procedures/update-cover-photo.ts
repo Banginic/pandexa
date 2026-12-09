@@ -4,6 +4,7 @@ import { members } from "@/drizzle/schema";
 import { PhotoSchema } from "../schemas/photoSchema";
 import { eq } from "drizzle-orm";
 import { deletePhoto } from "@/lib/cloudinary/deletePhoto";
+import { invalidateMemberCache } from "../lib/invalidateMemberCache";
 
 export const updateCoverPhoto = createProcedure({
   schema: PhotoSchema,
@@ -20,6 +21,7 @@ export const updateCoverPhoto = createProcedure({
       .select({
         id: members.id,
         coverPhototPublicId: members.coverPhototPublicId,
+        slug: members.slug
       })
       .from(members)
       .where(eq(members.id, input.memberId))
@@ -50,6 +52,8 @@ export const updateCoverPhoto = createProcedure({
       })
       .where(eq(members.id, input.memberId))
       .returning();
+
+      await invalidateMemberCache(existMember.slug);
 
     return { data, status: 202 };
   },

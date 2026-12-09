@@ -8,19 +8,17 @@ export const getMemberProfile = createProcedure({
   schema: z.object({
     id: z.string({ message: "ID is required" }).optional(),
   }),
-
-  
+  protectClient: true,
 
   handler: async ({ context, input }) => {
-
-    const  userId = context.session?.user?.id;
-    if(!userId){
-     throw new Error("User not authenticated");
+    const userId = context.session?.user?.id;
+    if (!userId) {
+      throw new Error("User not authenticated");
     }
     //
     const data = await context.db
       .select({
-        id:members.id,
+        id: members.id,
         name: members.name,
         nickname: members.nickname,
         address: members.address,

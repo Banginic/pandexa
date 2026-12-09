@@ -6,6 +6,7 @@ import { TAGS } from "@/constants/tags";
 import { MemberBackendSchema } from "../schemas/memberSchema";
 import { hashPassword } from "@/lib/bcrypt";
 import { slugify } from "@/lib/slugify";
+import { invalidateMemberCache } from "../lib/invalidateMemberCache";
 
 //................................................................................................
 export const createMember = createProcedure({
@@ -53,7 +54,7 @@ export const createMember = createProcedure({
       return newMember;
     });
 
-    await redisDel(TAGS.member);
+    await invalidateMemberCache()
 
     return { data, status: 201 };
   },

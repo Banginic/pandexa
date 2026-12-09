@@ -1,7 +1,9 @@
-import { and, asc, count, eq, ilike, or } from "drizzle-orm";
+import { and, count, desc, eq, ilike, or } from "drizzle-orm";
 import { createProcedure } from "@/server/procedure";
 import { batches, members, posts, users } from "@/drizzle/schema";
 import { MemberSearchParamsSchema } from "../schemas/memberSchema";
+import { TAGS } from "@/constants/tags";
+import { redis, redisGet, redisSet } from "@/lib/redis";
 
 //................................................................................................
 export const getMembers = createProcedure({
@@ -11,6 +13,25 @@ export const getMembers = createProcedure({
     const limit = input.limit ?? 20;
 
     const offset = (page - 1) * limit;
+
+
+    const version = (await redisGet<number>(`${TAGS.member}:version`)) ?? 1;
+    const queryKey = [
+      TAGS.member,
+      version,
+      page,
+      limit,
+      input.batchId,
+      input.postId,
+      input.gender,
+      input.query,
+    ].join(":");
+
+    const cached = await redisGet(queryKey);
+
+    if (cached) {
+      return cached;
+    }
 
     const filters = [];
 
@@ -51,7 +72,7 @@ export const getMembers = createProcedure({
       .leftJoin(batches, eq(batches.id, members.batchId))
       .leftJoin(posts, eq(posts.id, members.postId))
       .where(and(...filters))
-    .order(asc(members.createdAt))
+      .orderBy(desc(members.createdAt))
       .limit(input.limit)
       .offset(offset);
 
@@ -75,6 +96,8 @@ export const getMembers = createProcedure({
         totalPages: Math.ceil(total[0].count / limit),
       },
     };
+
+    await redisSet(queryKey, payload, 86400); // Cache for 5 minutes
 
     return payload;
   },

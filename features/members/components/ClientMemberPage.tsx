@@ -27,7 +27,7 @@ function ClientMemberPage({ members }: { members: MemberTypes }) {
           loader={<MemberPageSkeleton />}
         >
           {(members) => (
-            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="grid gap-6 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {members.map((member) => (
                 <li key={member.id}>
                   <MemberCard member={member} />

@@ -4,6 +4,7 @@ import { redisDel } from "@/lib/redis";
 import { and, eq } from "drizzle-orm";
 import { TAGS } from "@/constants/tags";
 import { UpdateMemberSchema } from "../schemas/updateMemberSchema";
+import { invalidateMemberCache } from "../lib/invalidateMemberCache";
 
 //................................................................................................
 export const updateMember = createProcedure({
@@ -16,7 +17,10 @@ export const updateMember = createProcedure({
     }
 
     const [exist] = await context.db
-      .select()
+      .select({
+        id: members.id,
+        slug: members.slug
+      })
       .from(members)
       .where(and(eq(members.id, input.memberId), eq(members.userId, userId)))
       .limit(1);
@@ -49,10 +53,11 @@ export const updateMember = createProcedure({
         .where(eq(members.id, input.memberId))
         .returning();
 
-      return newMember;
-    });
-
-    await redisDel(TAGS.member);
+        
+        return newMember;
+      });
+      
+      await invalidateMemberCache(exist.slug)
 
     return { data, status: 202 };
   },
